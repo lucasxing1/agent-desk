@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 404" role="img" aria-labelledby="t d">
+<title id="t">Agent Desk. Two workflows with explicit review</title>
+<desc id="d">A missing owner blocks a draft. A meeting buffer pushes focus work into the afternoon.</desc>
+<rect width="1200" height="404" rx="22" fill="#121f3e"/>
+<g font-family="ui-sans-serif,system-ui,sans-serif" fill="#fbfdff"><text x="52" y="64" font-size="29" font-weight="700">Agent Desk</text><text x="1148" text-anchor="end" y="62" font-size="18" fill="#afc0e8">TWO AGENTS  /  ONE RUNTIME</text>
+<path stroke="#42516e" d="M52 91H1148M52 228H1148"/>
+<g font-size="24" font-weight="600"><text x="52" y="148">Digital coworker</text><text x="52" y="282">Personal agent</text></g>
+<g font-size="18" fill="#c4d1ee"><text x="52" y="182">Prepare a follow-up</text><text x="52" y="316">Find 45 minutes</text></g>
+<g stroke="#849fd9" fill="none" stroke-width="2"><path d="M510 159H584l-9-7m9 7-9 7M824 159H898l-9-7m9 7-9 7M510 292H584l-9-7m9 7-9 7M824 292H898l-9-7m9 7-9 7"/></g>
+<g fill="#22345a"><rect x="298" y="116" width="212" height="85" rx="14"/><rect x="584" y="116" width="240" height="85" rx="14"/><rect x="298" y="250" width="212" height="85" rx="14"/><rect x="584" y="250" width="240" height="85" rx="14"/></g>
+<rect x="898" y="116" width="250" height="85" rx="14" fill="#ffdfa6"/><rect x="898" y="250" width="250" height="85" rx="14" fill="#9de6d2"/>
+<g text-anchor="middle" font-size="21" font-weight="540"><text x="404" y="166">Read 3 notes</text><text x="704" y="166">Owner missing</text><text x="1023" y="166" fill="#643b07">Ask for an owner</text>
+<text x="404" y="301">10:00 – 10:45</text><text x="704" y="301">+10 min buffer</text><text x="1023" y="301" fill="#0d4b3a">Propose 15:10</text></g>
+<text x="52" y="378" font-size="17" fill="#b4c7ee">Synthetic records  /  Inspect every step  /  Confirm before export</text>
+</g></svg>

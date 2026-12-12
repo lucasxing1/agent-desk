@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9fc" />
+    <meta
+      name="description"
+      content="用同一套工具调用、权限控制和回放机制，试用数字员工与个人日程 Agent。原创合成案例，可在本地运行模型。"
+    />
+    <title>Agent Desk · 数字员工与个人助理</title>
+    <link rel="icon" href="mark.svg" />
+    <link
+      rel="preload"
+      href="assets/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#work"
+          ><img src="mark.svg" alt="" />Agent Desk</a
+        >
+        <div class="switch" aria-label="选择工作区">
+          <a href="#work" id="work"
+            ><img src="assets/briefcase.svg" alt="" />数字员工</a
+          >
+          <a href="#personal" id="personal"
+            ><img src="assets/calendar-blank.svg" alt="" />个人助理</a
+          >
+          <a href="#replay" id="replay"
+            ><img src="assets/terminal-window.svg" alt="" />模型回放</a
+          >
+        </div>
+        <a
+          class="source"
+          href="https://github.com/lucasxing1/agent-desk"
+          rel="noreferrer"
+          target="_blank"
+          ><img src="assets/github-logo.svg" alt="" />GitHub<img
+            src="assets/arrow-up-right.svg"
+            alt=""
+        /></a>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <p id="eyebrow"></p>
+          <h1 id="title"></h1>
+          <p id="tagline"></p>
+        </div>
+        <button id="reset" class="bare">
+          <img src="assets/arrow-clockwise.svg" alt="" />重置示例
+        </button>
+      </div>
+      <div class="space">
+        <section class="config" aria-labelledby="config-title">
+          <form id="live">
+            <div class="row">
+              <h2 id="config-title">给 Agent 的任务</h2>
+              <span class="mode" id="mode">本地规则</span>
+            </div>
+            <textarea
+              id="goal"
+              aria-label="给 Agent 的任务"
+              rows="2"
+              maxlength="360"
+              spellcheck="false"
+              required
+            ></textarea>
+            <div id="presets" class="chips"></div>
+            <fieldset id="work-fields">
+              <legend>项目资料</legend>
+              <div id="accounts" class="tabs"></div>
+              <div class="pair">
+                <label>客户<input id="name" maxlength="48" required /></label
+                ><label
+                  >项目主题<input id="topic" maxlength="60" required
+                /></label>
+              </div>
+              <label for="notes"
+                >记录 <span>来源 | 事项 | 负责人 | 状态</span></label
+              >
+              <textarea
+                id="notes"
+                rows="5"
+                maxlength="4800"
+                spellcheck="false"
+                aria-describedby="work-tips"
+              ></textarea>
+              <p id="work-tips" class="muted">
+                每行一条。状态可填待办、已确认、已完成。
+              </p>
+            </fieldset>
+            <fieldset id="personal-fields" hidden disabled>
+              <legend>日程与偏好</legend>
+              <div class="pair">
+                <label>日期<input id="date" type="date" required /></label
+                ><label
+                  >日历标题<input id="event" required maxlength="72"
+                /></label>
+              </div>
+              <div class="pair">
+                <label
+                  >常用时段<select id="period">
+                    <option value="any">全天</option>
+                    <option value="am">仅上午</option>
+                    <option value="pm">仅下午</option>
+                  </select></label
+                >
+                <label
+                  >会议前后留空<select id="buffer">
+                    <option value="0">不留空</option>
+                    <option value="5">5 分钟</option>
+                    <option value="10">10 分钟</option>
+                    <option value="15">15 分钟</option>
+                    <option value="30">30 分钟</option>
+                  </select></label
+                >
+              </div>
+              <div class="memory">
+                <label
+                  ><input
+                    type="checkbox"
+                    id="remember"
+                  />在此设备记住这两项偏好</label
+                ><button class="link" id="forget" type="button">
+                  清除记忆
+                </button>
+              </div>
+              <p id="saved" role="status" class="muted"></p>
+              <label for="agenda"
+                >当天已有安排 <span>HH:MM-HH:MM 标题</span></label
+              >
+              <textarea
+                id="agenda"
+                rows="4"
+                maxlength="4800"
+                spellcheck="false"
+              ></textarea>
+              <p class="muted">
+                可用时间 09:00–18:00，固定保留 12:00–13:30
+                午休。任务中的时段优先，未指定时长按 45 分钟处理。
+              </p>
+            </fieldset>
+            <div id="native" hidden>
+              <label
+                ><input id="model" type="checkbox" />由本机 MLX
+                模型选择工具</label
+              >
+            </div>
+            <button type="submit" id="run" class="primary">
+              <img src="assets/play.svg" alt="" /><span>运行 Agent</span>
+            </button>
+            <p class="small" id="safety">
+              示例为虚构数据。输入只在此页面处理。
+            </p>
+          </form>
+          <div id="recording" hidden>
+            <h2>实测任务</h2>
+            <p id="model-name"></p>
+            <div id="cases"></div>
+            <div class="callout" id="model-note"></div>
+          </div>
+        </section>
+        <div class="right">
+          <section class="result" aria-labelledby="result-label">
+            <div class="row">
+              <h2 id="result-label">本次结果</h2>
+              <span role="status" id="state"></span>
+            </div>
+            <div id="output"></div>
+            <p id="receipt" role="status"></p>
+          </section>
+          <section class="trace">
+            <div class="row">
+              <h2>工具调用</h2>
+              <span class="count" id="count"></span>
+            </div>
+            <ol id="steps"></ol>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>Agent Desk · Lucas Xing</span
+        ><a
+          href="https://github.com/lucasxing1/agent-desk#run-it"
+          target="_blank"
+          rel="noreferrer"
+          >本地接入模型 <img src="assets/arrow-up-right.svg" alt=""
+        /></a>
+      </footer>
+    </main>
+    <script type="module" src="desk.mjs"></script>
+  </body>
+</html>

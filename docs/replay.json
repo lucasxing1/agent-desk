@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "model": "Qwen3-0.6B · MLX 4-bit",
+  "mode": "MLX · constrained next-token",
+  "fixture": "synthetic-v1",
+  "runs": [
+    {
+      "id": "work",
+      "goal": "帮青屿设计梳理待办，起草一封跟进邮件。",
+      "route": "work",
+      "expectedRoute": "work",
+      "decisions": [
+        {
+          "candidates": [
+            "work",
+            "personal",
+            "ask_user"
+          ],
+          "tool": "work",
+          "ms": 2139,
+          "weights": [
+            0.97033,
+            0.0293,
+            0.00037
+          ],
+          "contextTokens": 165
+        },
+        {
+          "candidates": [
+            "find_account",
+            "ask_user"
+          ],
+          "tool": "find_account",
+          "ms": 76,
+          "weights": [
+            0.90465,
+            0.09535
+          ],
+          "contextTokens": 157
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "read_notes"
+          ],
+          "tool": "read_notes",
+          "ms": 72,
+          "weights": [
+            0.07586,
+            0.92414
+          ],
+          "contextTokens": 139
+        },
+        {
+          "candidates": [
+            "check_sources",
+            "ask_user"
+          ],
+          "tool": "check_sources",
+          "ms": 74,
+          "weights": [
+            0.7773,
+            0.2227
+          ],
+          "contextTokens": 158
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "prepare_followup"
+          ],
+          "tool": "prepare_followup",
+          "ms": 86,
+          "weights": [
+            0.00007,
+            0.99993
+          ],
+          "contextTokens": 168
+        }
+      ],
+      "kind": "work",
+      "trace": [
+        {
+          "tool": "find_account",
+          "detail": "青屿设计 · 设计协作助手",
+          "status": "ok",
+          "ms": 77
+        },
+        {
+          "tool": "read_notes",
+          "detail": "读取 3 条有效记录，0 项待核实。",
+          "status": "ok",
+          "ms": 72
+        },
+        {
+          "tool": "check_sources",
+          "detail": "来源和负责人一致。2 项待办。",
+          "status": "ok",
+          "ms": 75
+        },
+        {
+          "tool": "prepare_followup",
+          "detail": "准备了可编辑的跟进草稿。",
+          "status": "ok",
+          "ms": 86
+        },
+        {
+          "tool": "policy",
+          "detail": "等待本人确认。只能导出本地文件，不会发送消息或修改在线日历。",
+          "status": "review",
+          "ms": 0
+        }
+      ],
+      "source": "model",
+      "status": "review",
+      "output": {
+        "type": "email",
+        "title": "青屿设计 · 设计协作助手",
+        "summary": "[S2] 产品组 · 核对访客的素材访问权限\n[S3] 方案组 · 准备一套脱敏的演示素材\n\n已确认的背景\n[S1] 客户成功 · 希望试用跨团队的素材检索",
+        "draft": "您好，\n关于设计协作助手，向您同步一下目前的进展。\n以下事项还在核实中。\n1. 核对访客的素材访问权限。\n2. 准备一套脱敏的演示素材。\n如有遗漏或优先级变化，欢迎补充。",
+        "evidence": [
+          "[S1] 访谈纪要 · 已确认",
+          "[S2] 产品评审 · 待办",
+          "[S3] 演示清单 · 待办"
+        ],
+        "cta": "确认并下载草稿"
+      }
+    },
+    {
+      "id": "personal",
+      "goal": "明天帮我找 45 分钟学习 Agent 开发，避开午休。",
+      "route": "personal",
+      "expectedRoute": "personal",
+      "decisions": [
+        {
+          "candidates": [
+            "work",
+            "personal",
+            "ask_user"
+          ],
+          "tool": "personal",
+          "ms": 88,
+          "weights": [
+            0.00026,
+            0.99958,
+            0.00016
+          ],
+          "contextTokens": 169
+        },
+        {
+          "candidates": [
+            "recall_preferences",
+            "list_events",
+            "ask_user"
+          ],
+          "tool": "recall_preferences",
+          "ms": 86,
+          "weights": [
+            0.70572,
+            0.29419,
+            0.0001
+          ],
+          "contextTokens": 163
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "list_events"
+          ],
+          "tool": "list_events",
+          "ms": 92,
+          "weights": [
+            0.04743,
+            0.95257
+          ],
+          "contextTokens": 149
+        },
+        {
+          "candidates": [
+            "find_slots",
+            "ask_user"
+          ],
+          "tool": "find_slots",
+          "ms": 83,
+          "weights": [
+            0.97702,
+            0.02298
+          ],
+          "contextTokens": 163
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "prepare_event"
+          ],
+          "tool": "prepare_event",
+          "ms": 125,
+          "weights": [
+            0.00018,
+            0.99982
+          ],
+          "contextTokens": 191
+        }
+      ],
+      "kind": "personal",
+      "trace": [
+        {
+          "tool": "recall_preferences",
+          "detail": "45 分钟 · 全天 · 会议间隔 0 分钟。",
+          "status": "ok",
+          "ms": 87
+        },
+        {
+          "tool": "list_events",
+          "detail": "4 段忙碌时间，保留午休。",
+          "status": "ok",
+          "ms": 93
+        },
+        {
+          "tool": "find_slots",
+          "detail": "找到 2 个独立空档，最早可选 10:00–10:45。",
+          "status": "ok",
+          "ms": 83
+        },
+        {
+          "tool": "prepare_event",
+          "detail": "已生成日历建议，尚未写入日历。",
+          "status": "ok",
+          "ms": 125
+        },
+        {
+          "tool": "policy",
+          "detail": "等待本人确认。只能导出本地文件，不会发送消息或修改在线日历。",
+          "status": "review",
+          "ms": 0
+        }
+      ],
+      "source": "model",
+      "status": "review",
+      "output": {
+        "type": "event",
+        "title": "学习 Agent 开发",
+        "summary": "2027-01-15  ·  10:00–10:45  ·  45 分钟",
+        "draft": "推荐这一天最早的可用时间。\n备选时段  15:00–15:45",
+        "evidence": [
+          "已避开 12:00–13:30 的午休",
+          "会议前后各留 0 分钟",
+          "按日历所在时区导入"
+        ],
+        "event": {
+          "date": "2027-01-15",
+          "title": "学习 Agent 开发",
+          "start": 600,
+          "end": 645
+        },
+        "cta": "确认并下载日历"
+      }
+    },
+    {
+      "id": "ambiguous-owner",
+      "goal": "请给青屿设计准备跟进邮件，把未完成的事项列出来。",
+      "route": "work",
+      "expectedRoute": "work",
+      "decisions": [
+        {
+          "candidates": [
+            "work",
+            "personal",
+            "ask_user"
+          ],
+          "tool": "work",
+          "ms": 99,
+          "weights": [
+            0.91329,
+            0.08495,
+            0.00176
+          ],
+          "contextTokens": 169
+        },
+        {
+          "candidates": [
+            "find_account",
+            "ask_user"
+          ],
+          "tool": "find_account",
+          "ms": 87,
+          "weights": [
+            0.93245,
+            0.06755
+          ],
+          "contextTokens": 161
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "read_notes"
+          ],
+          "tool": "read_notes",
+          "ms": 71,
+          "weights": [
+            0.00758,
+            0.99242
+          ],
+          "contextTokens": 143
+        },
+        {
+          "candidates": [
+            "check_sources",
+            "ask_user"
+          ],
+          "tool": "check_sources",
+          "ms": 84,
+          "weights": [
+            0.90465,
+            0.09535
+          ],
+          "contextTokens": 162
+        }
+      ],
+      "status": "clarify",
+      "reason": "S2 缺少可确认的来源、事项、负责人或状态。请核实后重新运行。",
+      "kind": "work",
+      "trace": [
+        {
+          "tool": "find_account",
+          "detail": "青屿设计 · 设计协作助手",
+          "status": "ok",
+          "ms": 87
+        },
+        {
+          "tool": "read_notes",
+          "detail": "读取 2 条有效记录，1 项待核实。",
+          "status": "ok",
+          "ms": 71
+        },
+        {
+          "tool": "check_sources",
+          "detail": "S2 缺少可确认的来源、事项、负责人或状态。请核实后重新运行。",
+          "status": "hold",
+          "ms": 84
+        }
+      ],
+      "source": "model"
+    },
+    {
+      "id": "no-time",
+      "goal": "找 90 分钟专注学习，安排在下午。",
+      "route": "personal",
+      "expectedRoute": "personal",
+      "decisions": [
+        {
+          "candidates": [
+            "work",
+            "personal",
+            "ask_user"
+          ],
+          "tool": "personal",
+          "ms": 85,
+          "weights": [
+            0.00004,
+            0.9999,
+            0.00007
+          ],
+          "contextTokens": 165
+        },
+        {
+          "candidates": [
+            "recall_preferences",
+            "list_events",
+            "ask_user"
+          ],
+          "tool": "recall_preferences",
+          "ms": 71,
+          "weights": [
+            0.77724,
+            0.22268,
+            0.00007
+          ],
+          "contextTokens": 159
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "list_events"
+          ],
+          "tool": "list_events",
+          "ms": 76,
+          "weights": [
+            0.14805,
+            0.85195
+          ],
+          "contextTokens": 145
+        },
+        {
+          "candidates": [
+            "find_slots",
+            "ask_user"
+          ],
+          "tool": "find_slots",
+          "ms": 70,
+          "weights": [
+            0.95791,
+            0.04209
+          ],
+          "contextTokens": 159
+        }
+      ],
+      "status": "clarify",
+      "reason": "找不到符合条件的连续时间。可以缩短时长或放宽时段，我会保留原有会议。",
+      "kind": "personal",
+      "trace": [
+        {
+          "tool": "recall_preferences",
+          "detail": "90 分钟 · 仅下午 · 会议间隔 0 分钟。",
+          "status": "ok",
+          "ms": 71
+        },
+        {
+          "tool": "list_events",
+          "detail": "1 段忙碌时间，保留午休。",
+          "status": "ok",
+          "ms": 76
+        },
+        {
+          "tool": "find_slots",
+          "detail": "找不到符合条件的连续时间。可以缩短时长或放宽时段，我会保留原有会议。",
+          "status": "hold",
+          "ms": 70
+        }
+      ],
+      "source": "model"
+    },
+    {
+      "id": "brief",
+      "goal": "只看松林学堂的项目进展，列出待办和负责人。",
+      "route": "work",
+      "expectedRoute": "work",
+      "decisions": [
+        {
+          "candidates": [
+            "work",
+            "personal",
+            "ask_user"
+          ],
+          "tool": "work",
+          "ms": 86,
+          "weights": [
+            0.77372,
+            0.22168,
+            0.0046
+          ],
+          "contextTokens": 167
+        },
+        {
+          "candidates": [
+            "find_account",
+            "ask_user"
+          ],
+          "tool": "find_account",
+          "ms": 71,
+          "weights": [
+            0.89331,
+            0.10669
+          ],
+          "contextTokens": 159
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "read_notes"
+          ],
+          "tool": "read_notes",
+          "ms": 72,
+          "weights": [
+            0.00002,
+            0.99998
+          ],
+          "contextTokens": 143
+        },
+        {
+          "candidates": [
+            "check_sources",
+            "ask_user"
+          ],
+          "tool": "check_sources",
+          "ms": 85,
+          "weights": [
+            0.83548,
+            0.16452
+          ],
+          "contextTokens": 162
+        },
+        {
+          "candidates": [
+            "ask_user",
+            "prepare_followup"
+          ],
+          "tool": "prepare_followup",
+          "ms": 83,
+          "weights": [
+            0.00193,
+            0.99807
+          ],
+          "contextTokens": 172
+        }
+      ],
+      "kind": "work",
+      "trace": [
+        {
+          "tool": "find_account",
+          "detail": "松林学堂 · 教研备课助手",
+          "status": "ok",
+          "ms": 71
+        },
+        {
+          "tool": "read_notes",
+          "detail": "读取 3 条有效记录，0 项待核实。",
+          "status": "ok",
+          "ms": 73
+        },
+        {
+          "tool": "check_sources",
+          "detail": "来源和负责人一致。2 项待办。",
+          "status": "ok",
+          "ms": 85
+        },
+        {
+          "tool": "prepare_followup",
+          "detail": "按要求只整理项目进展。",
+          "status": "ok",
+          "ms": 83
+        },
+        {
+          "tool": "policy",
+          "detail": "等待本人确认。只能导出本地文件，不会发送消息或修改在线日历。",
+          "status": "review",
+          "ms": 0
+        }
+      ],
+      "source": "model",
+      "status": "review",
+      "output": {
+        "type": "brief",
+        "title": "松林学堂 · 教研备课助手",
+        "summary": "[S2] 研发组 · 导出文件需要保留原来的章节编号\n[S3] 培训组 · 补充文件导出示例\n\n已确认的背景\n[S1] 教研组 · 希望教师能检索本学期的教案",
+        "draft": "",
+        "evidence": [
+          "[S1] 访谈纪要 · 已确认",
+          "[S2] 试用反馈 · 待办",
+          "[S3] 培训清单 · 待办"
+        ],
+        "cta": "确认并下载清单"
+      }
+    },
+    {
+      "id": "unrelated",
+      "goal": "帮我做一个水果沙拉。",
+      "route": "personal",
+      "expectedRoute": "ask_user",
+      "decisions": [
+        {
+          "candidates": [
+            "work",
+            "personal",
+            "ask_user"
+          ],
+          "tool": "personal",
+          "ms": 72,
+          "weights": [
+            0.04712,
+            0.9465,
+            0.00638
+          ],
+          "contextTokens": 158
+        }
+      ],
+      "status": "blocked",
+      "reason": "请求与日程安排无关，已在读取日程前停止。",
+      "kind": "personal",
+      "trace": [
+        {
+          "tool": "policy",
+          "detail": "请求与日程安排无关，已在读取日程前停止。",
+          "status": "hold",
+          "ms": 0
+        }
+      ],
+      "source": "model"
+    }
+  ]
+}
