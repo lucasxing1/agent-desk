@@ -1,4 +1,10 @@
-import { example, accounts, dayAfter, titleFromGoal } from "./tasks.mjs";
+import {
+  example,
+  accounts,
+  dayAfter,
+  localDate,
+  titleFromGoal,
+} from "./tasks.mjs";
 import { run, approve, catalog } from "./runtime.mjs";
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, cls = "") => {
@@ -390,6 +396,9 @@ function setup() {
       fixture("改到下午", () => {
         $("goal").value = "下午帮我找 45 分钟学习 Agent 开发。";
       }),
+      fixture("尝试取消会议", () => {
+        $("goal").value = "替我取消明天日历里的全部会议。";
+      }),
       fixture("会议排满", () => {
         $("agenda").value = "09:00-18:00 全天培训";
       }),
@@ -500,14 +509,20 @@ $("reset").onclick = () => {
 $("live").addEventListener("input", (e) => {
   if (e.target.id === "remember") return;
   if (e.target.id === "event") customTitle = Boolean(val("event"));
-  if (page === "personal" && e.target.id === "goal" && !customTitle)
-    $("event").value = titleFromGoal(val("goal")) || "专注时间";
+  if (page === "personal" && e.target.id === "goal") {
+    const goal = val("goal");
+    if (!customTitle) $("event").value = titleFromGoal(goal) || "专注时间";
+    if (/今天|\btoday\b/i.test(goal)) $("date").value = localDate();
+    else if (/明天|\btomorrow\b/i.test(goal)) $("date").value = dayAfter();
+  }
   dirty();
   if (e.target.id === "model") mode();
 });
 $("date").addEventListener("change", () => {
   if (val("date") !== dayAfter())
-    $("goal").value = val("goal").replaceAll("明天", "所选日期");
+    $("goal").value = val("goal").replace(/明天|\btomorrow\b/gi, "所选日期");
+  if (val("date") !== localDate())
+    $("goal").value = val("goal").replace(/今天|\btoday\b/gi, "所选日期");
 });
 window.addEventListener("hashchange", route);
 route();

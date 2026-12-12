@@ -4,6 +4,10 @@
 
 [试用数字员工](https://lucasxing1.github.io/agent-desk/#work) · [试用个人助理](https://lucasxing1.github.io/agent-desk/#personal) · [查看模型回放](https://lucasxing1.github.io/agent-desk/#replay) · [运行说明](README.md#run-it)
 
+## 最近一次调试
+
+[换个顺序，模型还会选同一个工具吗？](https://lucasxing1.github.io/agent-desk/study.html) 原版说明下，24 条合成任务中有 18 条会改变选择。两轮各 288 次本地模型选择可逐条核对。在另一组回归测试中，我把校验前移，修复了一个先读日程、后问用户的问题。[查看复现方法与局限](EVALUATION.md)
+
 ## 建议先试这三件事
 
 1. 点「缺少负责人」。第二条记录缺了负责人，程序会停下来标记 S2。把「待定」改为「产品组」，重新运行，能看到带来源的待办和一封可编辑的邮件草稿。

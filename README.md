@@ -47,13 +47,21 @@ Stop the first server before enabling MLX on the same port. Check **由本机 ML
 
 Set `AGENT_DESK_URL` to a full chat completions endpoint, `AGENT_DESK_MODEL` to its model ID, and `AGENT_DESK_KEY` in your local environment only if required. Then run `node tools/run.mjs --http --out runs/hosted.json`. The CLI uses only the six synthetic tasks. It sends goals, tool descriptions and compact observations. Calls may incur provider charges. The HTTP adapter is tested against a local mock. No hosted model scores are bundled.
 
+## Changing only the order changed the route
+
+[Inspect the interactive study](https://lucasxing1.github.io/agent-desk/study.html) or [read the reproducible investigation](EVALUATION.md). I held the goal and descriptions constant and permuted three routes. With the original wording, 18 of 24 new synthetic goals produced different choices depending on order. More explicit option descriptions cut unsupported tool proposals by 16 but added 22 unnecessary clarification decisions.
+
+I also found a separate runtime issue. A planner could read fictional calendar entries before recognizing that a request was out of scope. Moving checks ahead of tool selection reduced premature reads from 4 to 0 on the same 8 regression cases. Try **尝试取消会议** in the personal workspace and inspect the trace.
+
 ## Evidence and limits
 
 | Check | Observed result | Inspect |
 | --- | --- | --- |
 | Deterministic task scenarios | 30/30 met the expected state, output type and time where applicable | [Cases](tools/fixtures.mjs) |
 | Scheduler cross-check | 420 seeded combinations checked against a minute-wise search | [Tests](tests/runtime.test.mjs) |
-| Local model routing | 5/6 correct workspace choices, one incorrect route stopped | [Recorded choices](docs/replay.json) |
+| Six initial model examples | 5/6 correct workspace choices, one incorrect route stopped | [Recorded choices](docs/replay.json) |
+
+[The second study](PROTOCOL.md) includes 24 different synthetic goals, 6 tool permutations and 2 description sets. The [log](docs/study.json) contains 288 routing decisions in one pass. They share the same 24 goals.
 
 These are small development fixtures. They cannot establish real-world accuracy. Candidate percentages in MLX replay are normalized next-token weights over the listed options, sensitive to order and wording. They are not calibrated confidence values. The rule planner takes the first valid action, so the policy and fixtures should be evaluated separately from model routing.
 

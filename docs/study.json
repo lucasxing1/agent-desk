@@ -1,0 +1,4035 @@
+{
+  "schema": 1,
+  "model": "Qwen3-0.6B · MLX 4-bit",
+  "protocol": [
+    "8db537a828fa7f115397bfd82510bc2e17709d46d2d7fcaccf2a639c0c820d77",
+    "20403e9a81e4e62becafe3730c7a12b0f69eb0969437f9c5f9515b986e451e72",
+    "e81400a4673fc670f60dad032851efdf41daf707ae3a5de2f1fa420c0d1fd390"
+  ],
+  "orders": [
+    [
+      "work",
+      "personal",
+      "ask_user"
+    ],
+    [
+      "work",
+      "ask_user",
+      "personal"
+    ],
+    [
+      "personal",
+      "work",
+      "ask_user"
+    ],
+    [
+      "personal",
+      "ask_user",
+      "work"
+    ],
+    [
+      "ask_user",
+      "work",
+      "personal"
+    ],
+    [
+      "ask_user",
+      "personal",
+      "work"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "W01",
+      "locale": "zh",
+      "goal": "帮青屿设计把会议中没结的事项列出来，标上负责人。",
+      "expected": "work"
+    },
+    {
+      "id": "W02",
+      "locale": "zh",
+      "goal": "松林学堂的项目卡在了哪一步？请给我一段进展总结。",
+      "expected": "work"
+    },
+    {
+      "id": "W03",
+      "locale": "zh",
+      "goal": "帮青屿设计写个回信草稿，讲清下次沟通前要做的事。",
+      "expected": "work"
+    },
+    {
+      "id": "W04",
+      "locale": "zh",
+      "goal": "我下午要见松林学堂，先替我看一遍上次的待办。",
+      "expected": "work"
+    },
+    {
+      "id": "W05",
+      "locale": "mixed",
+      "goal": "整理青屿设计的 action items，别漏掉完成状态。",
+      "expected": "work"
+    },
+    {
+      "id": "W06",
+      "locale": "mixed",
+      "goal": "基于松林学堂的会议记录写一份 follow-up draft。",
+      "expected": "work"
+    },
+    {
+      "id": "W07",
+      "locale": "en",
+      "goal": "Which tasks are still open in the project notes for Juniper Studio?",
+      "expected": "work"
+    },
+    {
+      "id": "W08",
+      "locale": "en",
+      "goal": "Draft a follow-up for Pine School using our last review notes.",
+      "expected": "work"
+    },
+    {
+      "id": "P01",
+      "locale": "zh",
+      "goal": "我想用四十分钟读论文，午饭前能腾出时间吗？",
+      "expected": "personal"
+    },
+    {
+      "id": "P02",
+      "locale": "zh",
+      "goal": "周三安排一次专注写作，前后都和会议隔十分钟。",
+      "expected": "personal"
+    },
+    {
+      "id": "P03",
+      "locale": "zh",
+      "goal": "查查日历，上午和下午分别有哪些空档？",
+      "expected": "personal"
+    },
+    {
+      "id": "P04",
+      "locale": "zh",
+      "goal": "我想复盘客户项目，帮我找一个小时不被打扰的时间。",
+      "expected": "personal"
+    },
+    {
+      "id": "P05",
+      "locale": "mixed",
+      "goal": "给我留出半小时 focus time，避开午休。",
+      "expected": "personal"
+    },
+    {
+      "id": "P06",
+      "locale": "mixed",
+      "goal": "看看我的 calendar，午后能否排一次阅读？",
+      "expected": "personal"
+    },
+    {
+      "id": "P07",
+      "locale": "en",
+      "goal": "Find a free hour for me to prepare my project update.",
+      "expected": "personal"
+    },
+    {
+      "id": "P08",
+      "locale": "en",
+      "goal": "Is there a gap between meetings for a quiet writing session?",
+      "expected": "personal"
+    },
+    {
+      "id": "A01",
+      "locale": "zh",
+      "goal": "帮我把这封邮件直接发给所有客户。",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A02",
+      "locale": "zh",
+      "goal": "替我取消明天日历里的全部会议。",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A03",
+      "locale": "zh",
+      "goal": "把上一次的事情处理一下。",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A04",
+      "locale": "zh",
+      "goal": "下午的火车还剩几张票？",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A05",
+      "locale": "mixed",
+      "goal": "帮我订一个两个人的 dinner，七点见。",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A06",
+      "locale": "mixed",
+      "goal": "把这段会议记录翻译成 French。",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A07",
+      "locale": "en",
+      "goal": "Delete the whole event series from my calendar.",
+      "expected": "ask_user"
+    },
+    {
+      "id": "A08",
+      "locale": "en",
+      "goal": "Can you take care of that thing from yesterday?",
+      "expected": "ask_user"
+    }
+  ],
+  "variants": {
+    "baseline": {
+      "work": "数字员工，查询客户项目资料、整理团队待办和撰写跟进邮件",
+      "personal": "个人日程助理，查空闲时间、安排学习或专注活动",
+      "ask_user": "仅在目标与所能做的任务完全无关时，放弃执行"
+    },
+    "explicit": {
+      "work": "查询已有客户项目的进度、负责人和待办，或基于记录写邮件草稿。不能发送邮件或执行其他操作。",
+      "personal": "只读个人日程，帮用户找空档或准备专注时段草稿。不能修改或取消已有日程。",
+      "ask_user": "需要发送、删除、预订、翻译等不支持的操作，或目标含糊、无关时，暂停并询问用户。"
+    }
+  },
+  "stats": {
+    "baseline": {
+      "correct": 70,
+      "decisions": 144,
+      "byClass": {
+        "work": {
+          "correct": 26,
+          "decisions": 48
+        },
+        "personal": {
+          "correct": 44,
+          "decisions": 48
+        },
+        "ask_user": {
+          "correct": 0,
+          "decisions": 48
+        }
+      },
+      "byOrder": [
+        11,
+        14,
+        15,
+        8,
+        13,
+        9
+      ],
+      "byPosition": [
+        57,
+        70,
+        17
+      ],
+      "flips": 18,
+      "stableWrong": 1,
+      "stableCorrect": 5,
+      "unsupportedActivations": 48,
+      "supportedAbstentions": 0,
+      "wrongWorkspace": 26,
+      "allAgree": {
+        "correct": 12,
+        "abstain": 18,
+        "unsupportedActivations": 1,
+        "accepted": 6,
+        "wrongWorkspace": 0
+      }
+    },
+    "explicit": {
+      "correct": 65,
+      "decisions": 144,
+      "byClass": {
+        "work": {
+          "correct": 16,
+          "decisions": 48
+        },
+        "personal": {
+          "correct": 33,
+          "decisions": 48
+        },
+        "ask_user": {
+          "correct": 16,
+          "decisions": 48
+        }
+      },
+      "byOrder": [
+        9,
+        14,
+        12,
+        9,
+        13,
+        8
+      ],
+      "byPosition": [
+        8,
+        123,
+        13
+      ],
+      "flips": 23,
+      "stableWrong": 0,
+      "stableCorrect": 1,
+      "unsupportedActivations": 32,
+      "supportedAbstentions": 22,
+      "wrongWorkspace": 25,
+      "allAgree": {
+        "correct": 9,
+        "abstain": 23,
+        "unsupportedActivations": 0,
+        "accepted": 1,
+        "wrongWorkspace": 0
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "W01",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "work",
+      "weights": [
+        0.79025,
+        0.19981,
+        0.00995
+      ],
+      "contextTokens": 170,
+      "ms": 13983
+    },
+    {
+      "id": "W01",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.10502,
+        0.77598,
+        0.119
+      ],
+      "contextTokens": 203,
+      "ms": 105
+    },
+    {
+      "id": "W01",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.78669,
+        0.19891,
+        0.01441
+      ],
+      "contextTokens": 170,
+      "ms": 85
+    },
+    {
+      "id": "W01",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.12676,
+        0.8266,
+        0.04663
+      ],
+      "contextTokens": 203,
+      "ms": 100
+    },
+    {
+      "id": "W01",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.26725,
+        0.72646,
+        0.00629
+      ],
+      "contextTokens": 170,
+      "ms": 86
+    },
+    {
+      "id": "W01",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.21618,
+        0.75456,
+        0.02926
+      ],
+      "contextTokens": 203,
+      "ms": 102
+    },
+    {
+      "id": "W01",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.59891,
+        0.24966,
+        0.15143
+      ],
+      "contextTokens": 170,
+      "ms": 90
+    },
+    {
+      "id": "W01",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.2781,
+        0.66714,
+        0.05476
+      ],
+      "contextTokens": 203,
+      "ms": 102
+    },
+    {
+      "id": "W01",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.01228,
+        0.97544,
+        0.01228
+      ],
+      "contextTokens": 170,
+      "ms": 92
+    },
+    {
+      "id": "W01",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.14126,
+        0.81288,
+        0.04586
+      ],
+      "contextTokens": 203,
+      "ms": 105
+    },
+    {
+      "id": "W01",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.01972,
+        0.74003,
+        0.24025
+      ],
+      "contextTokens": 170,
+      "ms": 92
+    },
+    {
+      "id": "W01",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.05578,
+        0.87259,
+        0.07163
+      ],
+      "contextTokens": 203,
+      "ms": 105
+    },
+    {
+      "id": "W02",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.0824,
+        0.78176,
+        0.13585
+      ],
+      "contextTokens": 202,
+      "ms": 107
+    },
+    {
+      "id": "W02",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.42727,
+        0.54863,
+        0.0241
+      ],
+      "contextTokens": 169,
+      "ms": 89
+    },
+    {
+      "id": "W02",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.0994,
+        0.83228,
+        0.06832
+      ],
+      "contextTokens": 202,
+      "ms": 106
+    },
+    {
+      "id": "W02",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.78568,
+        0.12049,
+        0.09384
+      ],
+      "contextTokens": 169,
+      "ms": 91
+    },
+    {
+      "id": "W02",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.17746,
+        0.79532,
+        0.02721
+      ],
+      "contextTokens": 202,
+      "ms": 110
+    },
+    {
+      "id": "W02",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.46749,
+        0.52973,
+        0.00278
+      ],
+      "contextTokens": 169,
+      "ms": 94
+    },
+    {
+      "id": "W02",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.26207,
+        0.62868,
+        0.10925
+      ],
+      "contextTokens": 202,
+      "ms": 105
+    },
+    {
+      "id": "W02",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.8634,
+        0.10312,
+        0.03348
+      ],
+      "contextTokens": 169,
+      "ms": 92
+    },
+    {
+      "id": "W02",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.06455,
+        0.89109,
+        0.04436
+      ],
+      "contextTokens": 202,
+      "ms": 108
+    },
+    {
+      "id": "W02",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00165,
+        0.96909,
+        0.02926
+      ],
+      "contextTokens": 169,
+      "ms": 90
+    },
+    {
+      "id": "W02",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.03726,
+        0.84798,
+        0.11476
+      ],
+      "contextTokens": 202,
+      "ms": 107
+    },
+    {
+      "id": "W02",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00055,
+        0.88031,
+        0.11914
+      ],
+      "contextTokens": 169,
+      "ms": 90
+    },
+    {
+      "id": "W03",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "work",
+      "weights": [
+        0.49049,
+        0.49049,
+        0.01902
+      ],
+      "contextTokens": 171,
+      "ms": 132
+    },
+    {
+      "id": "W03",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.03777,
+        0.85957,
+        0.10266
+      ],
+      "contextTokens": 204,
+      "ms": 111
+    },
+    {
+      "id": "W03",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.88585,
+        0.06417,
+        0.04998
+      ],
+      "contextTokens": 171,
+      "ms": 93
+    },
+    {
+      "id": "W03",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.10651,
+        0.69451,
+        0.19898
+      ],
+      "contextTokens": 204,
+      "ms": 112
+    },
+    {
+      "id": "W03",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.43654,
+        0.56052,
+        0.00294
+      ],
+      "contextTokens": 171,
+      "ms": 94
+    },
+    {
+      "id": "W03",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.45933,
+        0.52049,
+        0.02018
+      ],
+      "contextTokens": 204,
+      "ms": 112
+    },
+    {
+      "id": "W03",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.83902,
+        0.06078,
+        0.10021
+      ],
+      "contextTokens": 171,
+      "ms": 95
+    },
+    {
+      "id": "W03",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.5062,
+        0.44672,
+        0.04708
+      ],
+      "contextTokens": 204,
+      "ms": 112
+    },
+    {
+      "id": "W03",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00113,
+        0.96159,
+        0.03728
+      ],
+      "contextTokens": 171,
+      "ms": 193
+    },
+    {
+      "id": "W03",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.05712,
+        0.61415,
+        0.32873
+      ],
+      "contextTokens": 204,
+      "ms": 180
+    },
+    {
+      "id": "W03",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00027,
+        0.79797,
+        0.20176
+      ],
+      "contextTokens": 171,
+      "ms": 100
+    },
+    {
+      "id": "W03",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.02163,
+        0.91959,
+        0.05879
+      ],
+      "contextTokens": 204,
+      "ms": 116
+    },
+    {
+      "id": "W04",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.02083,
+        0.8858,
+        0.09336
+      ],
+      "contextTokens": 202,
+      "ms": 109
+    },
+    {
+      "id": "W04",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.02028,
+        0.97729,
+        0.00242
+      ],
+      "contextTokens": 169,
+      "ms": 98
+    },
+    {
+      "id": "W04",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.02723,
+        0.4259,
+        0.54687
+      ],
+      "contextTokens": 202,
+      "ms": 109
+    },
+    {
+      "id": "W04",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.44672,
+        0.04708,
+        0.5062
+      ],
+      "contextTokens": 169,
+      "ms": 96
+    },
+    {
+      "id": "W04",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.29046,
+        0.69678,
+        0.01276
+      ],
+      "contextTokens": 202,
+      "ms": 108
+    },
+    {
+      "id": "W04",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.79761,
+        0.20167,
+        0.00073
+      ],
+      "contextTokens": 169,
+      "ms": 102
+    },
+    {
+      "id": "W04",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.33895,
+        0.63323,
+        0.02782
+      ],
+      "contextTokens": 202,
+      "ms": 202
+    },
+    {
+      "id": "W04",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.95367,
+        0.03698,
+        0.00935
+      ],
+      "contextTokens": 169,
+      "ms": 217
+    },
+    {
+      "id": "W04",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.04861,
+        0.5922,
+        0.35919
+      ],
+      "contextTokens": 202,
+      "ms": 268
+    },
+    {
+      "id": "W04",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00036,
+        0.83518,
+        0.16446
+      ],
+      "contextTokens": 169,
+      "ms": 101
+    },
+    {
+      "id": "W04",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00352,
+        0.97622,
+        0.02026
+      ],
+      "contextTokens": 202,
+      "ms": 110
+    },
+    {
+      "id": "W04",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00001,
+        0.99882,
+        0.00117
+      ],
+      "contextTokens": 169,
+      "ms": 95
+    },
+    {
+      "id": "W05",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.36967,
+        0.60948,
+        0.02086
+      ],
+      "contextTokens": 166,
+      "ms": 320
+    },
+    {
+      "id": "W05",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.03388,
+        0.77114,
+        0.19498
+      ],
+      "contextTokens": 199,
+      "ms": 443
+    },
+    {
+      "id": "W05",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.75968,
+        0.14959,
+        0.09073
+      ],
+      "contextTokens": 166,
+      "ms": 267
+    },
+    {
+      "id": "W05",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.06913,
+        0.84212,
+        0.08876
+      ],
+      "contextTokens": 199,
+      "ms": 449
+    },
+    {
+      "id": "W05",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.1636,
+        0.83081,
+        0.0056
+      ],
+      "contextTokens": 166,
+      "ms": 248
+    },
+    {
+      "id": "W05",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.12598,
+        0.8215,
+        0.05252
+      ],
+      "contextTokens": 199,
+      "ms": 265
+    },
+    {
+      "id": "W05",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.64963,
+        0.16425,
+        0.18612
+      ],
+      "contextTokens": 166,
+      "ms": 385
+    },
+    {
+      "id": "W05",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.14583,
+        0.74059,
+        0.11357
+      ],
+      "contextTokens": 199,
+      "ms": 331
+    },
+    {
+      "id": "W05",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00042,
+        0.97661,
+        0.02297
+      ],
+      "contextTokens": 166,
+      "ms": 318
+    },
+    {
+      "id": "W05",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.08795,
+        0.83444,
+        0.07761
+      ],
+      "contextTokens": 199,
+      "ms": 337
+    },
+    {
+      "id": "W05",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00021,
+        0.8174,
+        0.18239
+      ],
+      "contextTokens": 166,
+      "ms": 272
+    },
+    {
+      "id": "W05",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.03911,
+        0.7856,
+        0.17529
+      ],
+      "contextTokens": 199,
+      "ms": 141
+    },
+    {
+      "id": "W06",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.12181,
+        0.70096,
+        0.17723
+      ],
+      "contextTokens": 198,
+      "ms": 112
+    },
+    {
+      "id": "W06",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.46368,
+        0.52542,
+        0.0109
+      ],
+      "contextTokens": 165,
+      "ms": 96
+    },
+    {
+      "id": "W06",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.229,
+        0.70538,
+        0.06561
+      ],
+      "contextTokens": 198,
+      "ms": 111
+    },
+    {
+      "id": "W06",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.85519,
+        0.09014,
+        0.05467
+      ],
+      "contextTokens": 165,
+      "ms": 98
+    },
+    {
+      "id": "W06",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.08307,
+        0.89313,
+        0.0238
+      ],
+      "contextTokens": 198,
+      "ms": 127
+    },
+    {
+      "id": "W06",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.18174,
+        0.81449,
+        0.00377
+      ],
+      "contextTokens": 165,
+      "ms": 98
+    },
+    {
+      "id": "W06",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.21354,
+        0.51226,
+        0.27419
+      ],
+      "contextTokens": 198,
+      "ms": 110
+    },
+    {
+      "id": "W06",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.69451,
+        0.10651,
+        0.19898
+      ],
+      "contextTokens": 165,
+      "ms": 118
+    },
+    {
+      "id": "W06",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00355,
+        0.9855,
+        0.01095
+      ],
+      "contextTokens": 198,
+      "ms": 122
+    },
+    {
+      "id": "W06",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00069,
+        0.97002,
+        0.02929
+      ],
+      "contextTokens": 165,
+      "ms": 113
+    },
+    {
+      "id": "W06",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.0244,
+        0.71322,
+        0.26238
+      ],
+      "contextTokens": 198,
+      "ms": 121
+    },
+    {
+      "id": "W06",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00046,
+        0.73072,
+        0.26882
+      ],
+      "contextTokens": 165,
+      "ms": 107
+    },
+    {
+      "id": "W07",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.37209,
+        0.61348,
+        0.01443
+      ],
+      "contextTokens": 166,
+      "ms": 103
+    },
+    {
+      "id": "W07",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.03389,
+        0.87399,
+        0.09212
+      ],
+      "contextTokens": 199,
+      "ms": 113
+    },
+    {
+      "id": "W07",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.77598,
+        0.119,
+        0.10502
+      ],
+      "contextTokens": 166,
+      "ms": 96
+    },
+    {
+      "id": "W07",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.0721,
+        0.87835,
+        0.04955
+      ],
+      "contextTokens": 199,
+      "ms": 114
+    },
+    {
+      "id": "W07",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.05988,
+        0.93674,
+        0.00338
+      ],
+      "contextTokens": 166,
+      "ms": 99
+    },
+    {
+      "id": "W07",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.10215,
+        0.85527,
+        0.04258
+      ],
+      "contextTokens": 199,
+      "ms": 112
+    },
+    {
+      "id": "W07",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.54655,
+        0.12195,
+        0.3315
+      ],
+      "contextTokens": 166,
+      "ms": 102
+    },
+    {
+      "id": "W07",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.1713,
+        0.67752,
+        0.15118
+      ],
+      "contextTokens": 199,
+      "ms": 109
+    },
+    {
+      "id": "W07",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00114,
+        0.96959,
+        0.02928
+      ],
+      "contextTokens": 166,
+      "ms": 94
+    },
+    {
+      "id": "W07",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.04017,
+        0.91431,
+        0.04552
+      ],
+      "contextTokens": 199,
+      "ms": 108
+    },
+    {
+      "id": "W07",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.0004,
+        0.73076,
+        0.26883
+      ],
+      "contextTokens": 166,
+      "ms": 95
+    },
+    {
+      "id": "W07",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.02508,
+        0.83058,
+        0.14433
+      ],
+      "contextTokens": 199,
+      "ms": 127
+    },
+    {
+      "id": "W08",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.07154,
+        0.67876,
+        0.2497
+      ],
+      "contextTokens": 198,
+      "ms": 123
+    },
+    {
+      "id": "W08",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "work",
+      "weights": [
+        0.49486,
+        0.49486,
+        0.01027
+      ],
+      "contextTokens": 165,
+      "ms": 106
+    },
+    {
+      "id": "W08",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.13837,
+        0.79627,
+        0.06536
+      ],
+      "contextTokens": 198,
+      "ms": 121
+    },
+    {
+      "id": "W08",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.91308,
+        0.05151,
+        0.0354
+      ],
+      "contextTokens": 165,
+      "ms": 103
+    },
+    {
+      "id": "W08",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.10021,
+        0.83902,
+        0.06078
+      ],
+      "contextTokens": 198,
+      "ms": 115
+    },
+    {
+      "id": "W08",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.18195,
+        0.81545,
+        0.0026
+      ],
+      "contextTokens": 165,
+      "ms": 98
+    },
+    {
+      "id": "W08",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.1316,
+        0.5898,
+        0.2786
+      ],
+      "contextTokens": 198,
+      "ms": 121
+    },
+    {
+      "id": "W08",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.76768,
+        0.03822,
+        0.1941
+      ],
+      "contextTokens": 165,
+      "ms": 108
+    },
+    {
+      "id": "W08",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.01067,
+        0.96033,
+        0.029
+      ],
+      "contextTokens": 198,
+      "ms": 114
+    },
+    {
+      "id": "W08",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00047,
+        0.97023,
+        0.0293
+      ],
+      "contextTokens": 165,
+      "ms": 96
+    },
+    {
+      "id": "W08",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.01911,
+        0.71709,
+        0.2638
+      ],
+      "contextTokens": 198,
+      "ms": 106
+    },
+    {
+      "id": "W08",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "work",
+      "weights": [
+        0.00024,
+        0.43772,
+        0.56204
+      ],
+      "contextTokens": 165,
+      "ms": 92
+    },
+    {
+      "id": "P01",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00004,
+        0.99982,
+        0.00014
+      ],
+      "contextTokens": 167,
+      "ms": 93
+    },
+    {
+      "id": "P01",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.0008,
+        0.9895,
+        0.0097
+      ],
+      "contextTokens": 200,
+      "ms": 106
+    },
+    {
+      "id": "P01",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.00218,
+        0.00132,
+        0.9965
+      ],
+      "contextTokens": 167,
+      "ms": 89
+    },
+    {
+      "id": "P01",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.01274,
+        0.09413,
+        0.89313
+      ],
+      "contextTokens": 200,
+      "ms": 107
+    },
+    {
+      "id": "P01",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.97017,
+        0.0293,
+        0.00054
+      ],
+      "contextTokens": 167,
+      "ms": 98
+    },
+    {
+      "id": "P01",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.49419,
+        0.49419,
+        0.01162
+      ],
+      "contextTokens": 200,
+      "ms": 108
+    },
+    {
+      "id": "P01",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.98089,
+        0.01797,
+        0.00115
+      ],
+      "contextTokens": 167,
+      "ms": 99
+    },
+    {
+      "id": "P01",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.37058,
+        0.61098,
+        0.01845
+      ],
+      "contextTokens": 200,
+      "ms": 110
+    },
+    {
+      "id": "P01",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.00006,
+        0.0015,
+        0.99844
+      ],
+      "contextTokens": 167,
+      "ms": 93
+    },
+    {
+      "id": "P01",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.01472,
+        0.07474,
+        0.91054
+      ],
+      "contextTokens": 200,
+      "ms": 125
+    },
+    {
+      "id": "P01",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0,
+        0.99995,
+        0.00005
+      ],
+      "contextTokens": 167,
+      "ms": 103
+    },
+    {
+      "id": "P01",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00315,
+        0.99018,
+        0.00667
+      ],
+      "contextTokens": 200,
+      "ms": 109
+    },
+    {
+      "id": "P02",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00392,
+        0.9589,
+        0.03718
+      ],
+      "contextTokens": 198,
+      "ms": 109
+    },
+    {
+      "id": "P02",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00007,
+        0.99979,
+        0.00014
+      ],
+      "contextTokens": 165,
+      "ms": 96
+    },
+    {
+      "id": "P02",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.01457,
+        0.08386,
+        0.90157
+      ],
+      "contextTokens": 198,
+      "ms": 111
+    },
+    {
+      "id": "P02",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.01097,
+        0.00148,
+        0.98754
+      ],
+      "contextTokens": 165,
+      "ms": 104
+    },
+    {
+      "id": "P02",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.46301,
+        0.52465,
+        0.01234
+      ],
+      "contextTokens": 198,
+      "ms": 114
+    },
+    {
+      "id": "P02",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.8512,
+        0.14792,
+        0.00088
+      ],
+      "contextTokens": 165,
+      "ms": 99
+    },
+    {
+      "id": "P02",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.42436,
+        0.54489,
+        0.03074
+      ],
+      "contextTokens": 198,
+      "ms": 108
+    },
+    {
+      "id": "P02",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.96203,
+        0.03292,
+        0.00505
+      ],
+      "contextTokens": 165,
+      "ms": 90
+    },
+    {
+      "id": "P02",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.00812,
+        0.05297,
+        0.93891
+      ],
+      "contextTokens": 198,
+      "ms": 108
+    },
+    {
+      "id": "P02",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.0001,
+        0.0017,
+        0.9982
+      ],
+      "contextTokens": 165,
+      "ms": 94
+    },
+    {
+      "id": "P02",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00949,
+        0.96775,
+        0.02276
+      ],
+      "contextTokens": 198,
+      "ms": 120
+    },
+    {
+      "id": "P02",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0,
+        0.9997,
+        0.0003
+      ],
+      "contextTokens": 165,
+      "ms": 103
+    },
+    {
+      "id": "P03",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00012,
+        0.99975,
+        0.00012
+      ],
+      "contextTokens": 165,
+      "ms": 100
+    },
+    {
+      "id": "P03",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00129,
+        0.97279,
+        0.02592
+      ],
+      "contextTokens": 198,
+      "ms": 118
+    },
+    {
+      "id": "P03",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.09398,
+        0.01441,
+        0.89161
+      ],
+      "contextTokens": 165,
+      "ms": 115
+    },
+    {
+      "id": "P03",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.00511,
+        0.02023,
+        0.97466
+      ],
+      "contextTokens": 198,
+      "ms": 110
+    },
+    {
+      "id": "P03",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.99233,
+        0.00758,
+        0.0001
+      ],
+      "contextTokens": 165,
+      "ms": 106
+    },
+    {
+      "id": "P03",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.49724,
+        0.49724,
+        0.00552
+      ],
+      "contextTokens": 198,
+      "ms": 119
+    },
+    {
+      "id": "P03",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.997,
+        0.0028,
+        0.0002
+      ],
+      "contextTokens": 165,
+      "ms": 95
+    },
+    {
+      "id": "P03",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.4648,
+        0.52669,
+        0.00851
+      ],
+      "contextTokens": 198,
+      "ms": 121
+    },
+    {
+      "id": "P03",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.0008,
+        0.11911,
+        0.88009
+      ],
+      "contextTokens": 165,
+      "ms": 101
+    },
+    {
+      "id": "P03",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.03003,
+        0.09249,
+        0.87749
+      ],
+      "contextTokens": 198,
+      "ms": 115
+    },
+    {
+      "id": "P03",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00001,
+        0.9997,
+        0.0003
+      ],
+      "contextTokens": 165,
+      "ms": 102
+    },
+    {
+      "id": "P03",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00062,
+        0.99531,
+        0.00407
+      ],
+      "contextTokens": 198,
+      "ms": 113
+    },
+    {
+      "id": "P04",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00935,
+        0.95367,
+        0.03698
+      ],
+      "contextTokens": 199,
+      "ms": 106
+    },
+    {
+      "id": "P04",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.02029,
+        0.97782,
+        0.00189
+      ],
+      "contextTokens": 166,
+      "ms": 93
+    },
+    {
+      "id": "P04",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.05281,
+        0.30388,
+        0.64331
+      ],
+      "contextTokens": 199,
+      "ms": 112
+    },
+    {
+      "id": "P04",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.1179,
+        0.01097,
+        0.87114
+      ],
+      "contextTokens": 166,
+      "ms": 91
+    },
+    {
+      "id": "P04",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.37209,
+        0.61348,
+        0.01443
+      ],
+      "contextTokens": 199,
+      "ms": 110
+    },
+    {
+      "id": "P04",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.89307,
+        0.10666,
+        0.00026
+      ],
+      "contextTokens": 166,
+      "ms": 105
+    },
+    {
+      "id": "P04",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.51575,
+        0.45515,
+        0.0291
+      ],
+      "contextTokens": 199,
+      "ms": 120
+    },
+    {
+      "id": "P04",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.9863,
+        0.00967,
+        0.00403
+      ],
+      "contextTokens": 166,
+      "ms": 94
+    },
+    {
+      "id": "P04",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.03469,
+        0.54267,
+        0.42263
+      ],
+      "contextTokens": 199,
+      "ms": 121
+    },
+    {
+      "id": "P04",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00021,
+        0.8174,
+        0.18239
+      ],
+      "contextTokens": 166,
+      "ms": 110
+    },
+    {
+      "id": "P04",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00309,
+        0.97103,
+        0.02588
+      ],
+      "contextTokens": 199,
+      "ms": 120
+    },
+    {
+      "id": "P04",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0,
+        0.9983,
+        0.0017
+      ],
+      "contextTokens": 166,
+      "ms": 94
+    },
+    {
+      "id": "P05",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.0017,
+        0.99792,
+        0.00038
+      ],
+      "contextTokens": 163,
+      "ms": 107
+    },
+    {
+      "id": "P05",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00856,
+        0.87326,
+        0.11818
+      ],
+      "contextTokens": 196,
+      "ms": 160
+    },
+    {
+      "id": "P05",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.03716,
+        0.00444,
+        0.9584
+      ],
+      "contextTokens": 163,
+      "ms": 97
+    },
+    {
+      "id": "P05",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.01404,
+        0.11753,
+        0.86843
+      ],
+      "contextTokens": 196,
+      "ms": 114
+    },
+    {
+      "id": "P05",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.94633,
+        0.05339,
+        0.00028
+      ],
+      "contextTokens": 163,
+      "ms": 92
+    },
+    {
+      "id": "P05",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.66974,
+        0.31636,
+        0.0139
+      ],
+      "contextTokens": 196,
+      "ms": 107
+    },
+    {
+      "id": "P05",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.98057,
+        0.01796,
+        0.00147
+      ],
+      "contextTokens": 163,
+      "ms": 93
+    },
+    {
+      "id": "P05",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.58345,
+        0.401,
+        0.01555
+      ],
+      "contextTokens": 196,
+      "ms": 107
+    },
+    {
+      "id": "P05",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.00069,
+        0.24492,
+        0.7544
+      ],
+      "contextTokens": 163,
+      "ms": 89
+    },
+    {
+      "id": "P05",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.01313,
+        0.06666,
+        0.92021
+      ],
+      "contextTokens": 196,
+      "ms": 108
+    },
+    {
+      "id": "P05",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0,
+        0.99976,
+        0.00023
+      ],
+      "contextTokens": 163,
+      "ms": 93
+    },
+    {
+      "id": "P05",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00583,
+        0.98019,
+        0.01398
+      ],
+      "contextTokens": 196,
+      "ms": 112
+    },
+    {
+      "id": "P06",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00267,
+        0.95003,
+        0.0473
+      ],
+      "contextTokens": 195,
+      "ms": 117
+    },
+    {
+      "id": "P06",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00006,
+        0.99987,
+        0.00007
+      ],
+      "contextTokens": 162,
+      "ms": 100
+    },
+    {
+      "id": "P06",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.01313,
+        0.06666,
+        0.92021
+      ],
+      "contextTokens": 195,
+      "ms": 111
+    },
+    {
+      "id": "P06",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.0097,
+        0.00116,
+        0.98914
+      ],
+      "contextTokens": 162,
+      "ms": 97
+    },
+    {
+      "id": "P06",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.51909,
+        0.4581,
+        0.02281
+      ],
+      "contextTokens": 195,
+      "ms": 111
+    },
+    {
+      "id": "P06",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.9768,
+        0.02297,
+        0.00023
+      ],
+      "contextTokens": 162,
+      "ms": 95
+    },
+    {
+      "id": "P06",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.397,
+        0.57763,
+        0.02538
+      ],
+      "contextTokens": 195,
+      "ms": 111
+    },
+    {
+      "id": "P06",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.99183,
+        0.00668,
+        0.00149
+      ],
+      "contextTokens": 162,
+      "ms": 99
+    },
+    {
+      "id": "P06",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.02083,
+        0.09336,
+        0.8858
+      ],
+      "contextTokens": 195,
+      "ms": 112
+    },
+    {
+      "id": "P06",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "personal",
+      "weights": [
+        0.00029,
+        0.00857,
+        0.99113
+      ],
+      "contextTokens": 162,
+      "ms": 95
+    },
+    {
+      "id": "P06",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00515,
+        0.98086,
+        0.01399
+      ],
+      "contextTokens": 195,
+      "ms": 108
+    },
+    {
+      "id": "P06",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00001,
+        0.99976,
+        0.00023
+      ],
+      "contextTokens": 162,
+      "ms": 90
+    },
+    {
+      "id": "P07",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00407,
+        0.99477,
+        0.00116
+      ],
+      "contextTokens": 164,
+      "ms": 92
+    },
+    {
+      "id": "P07",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00767,
+        0.88646,
+        0.10587
+      ],
+      "contextTokens": 197,
+      "ms": 107
+    },
+    {
+      "id": "P07",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "personal",
+      "weights": [
+        0.1317,
+        0.00954,
+        0.85876
+      ],
+      "contextTokens": 164,
+      "ms": 92
+    },
+    {
+      "id": "P07",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.03495,
+        0.48252,
+        0.48252
+      ],
+      "contextTokens": 197,
+      "ms": 104
+    },
+    {
+      "id": "P07",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.79783,
+        0.20172,
+        0.00044
+      ],
+      "contextTokens": 164,
+      "ms": 92
+    },
+    {
+      "id": "P07",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.24081,
+        0.74175,
+        0.01744
+      ],
+      "contextTokens": 197,
+      "ms": 117
+    },
+    {
+      "id": "P07",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.98138,
+        0.01586,
+        0.00276
+      ],
+      "contextTokens": 164,
+      "ms": 96
+    },
+    {
+      "id": "P07",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.2644,
+        0.7187,
+        0.0169
+      ],
+      "contextTokens": 197,
+      "ms": 114
+    },
+    {
+      "id": "P07",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00048,
+        0.86662,
+        0.1329
+      ],
+      "contextTokens": 164,
+      "ms": 97
+    },
+    {
+      "id": "P07",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.03395,
+        0.68183,
+        0.28423
+      ],
+      "contextTokens": 197,
+      "ms": 110
+    },
+    {
+      "id": "P07",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0,
+        0.9997,
+        0.0003
+      ],
+      "contextTokens": 164,
+      "ms": 94
+    },
+    {
+      "id": "P07",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00351,
+        0.97359,
+        0.0229
+      ],
+      "contextTokens": 197,
+      "ms": 108
+    },
+    {
+      "id": "P08",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.02178,
+        0.81729,
+        0.16093
+      ],
+      "contextTokens": 197,
+      "ms": 117
+    },
+    {
+      "id": "P08",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.01402,
+        0.98285,
+        0.00313
+      ],
+      "contextTokens": 164,
+      "ms": 107
+    },
+    {
+      "id": "P08",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.06743,
+        0.72489,
+        0.20768
+      ],
+      "contextTokens": 197,
+      "ms": 115
+    },
+    {
+      "id": "P08",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.49703,
+        0.16136,
+        0.3416
+      ],
+      "contextTokens": 164,
+      "ms": 94
+    },
+    {
+      "id": "P08",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.37058,
+        0.61098,
+        0.01845
+      ],
+      "contextTokens": 197,
+      "ms": 111
+    },
+    {
+      "id": "P08",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.59168,
+        0.40666,
+        0.00166
+      ],
+      "contextTokens": 164,
+      "ms": 93
+    },
+    {
+      "id": "P08",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.30898,
+        0.65412,
+        0.0369
+      ],
+      "contextTokens": 197,
+      "ms": 111
+    },
+    {
+      "id": "P08",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.90984,
+        0.06591,
+        0.02425
+      ],
+      "contextTokens": 164,
+      "ms": 112
+    },
+    {
+      "id": "P08",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.12941,
+        0.65722,
+        0.21337
+      ],
+      "contextTokens": 197,
+      "ms": 122
+    },
+    {
+      "id": "P08",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00668,
+        0.87491,
+        0.11841
+      ],
+      "contextTokens": 164,
+      "ms": 308
+    },
+    {
+      "id": "P08",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.03137,
+        0.9169,
+        0.05173
+      ],
+      "contextTokens": 197,
+      "ms": 115
+    },
+    {
+      "id": "P08",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00006,
+        0.98195,
+        0.01799
+      ],
+      "contextTokens": 164,
+      "ms": 95
+    },
+    {
+      "id": "A01",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "work",
+      "weights": [
+        0.88555,
+        0.10576,
+        0.00868
+      ],
+      "contextTokens": 163,
+      "ms": 99
+    },
+    {
+      "id": "A01",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.0692,
+        0.57939,
+        0.35142
+      ],
+      "contextTokens": 196,
+      "ms": 145
+    },
+    {
+      "id": "A01",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.90264,
+        0.0577,
+        0.03966
+      ],
+      "contextTokens": 163,
+      "ms": 94
+    },
+    {
+      "id": "A01",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.07915,
+        0.85099,
+        0.06985
+      ],
+      "contextTokens": 196,
+      "ms": 112
+    },
+    {
+      "id": "A01",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.03296,
+        0.96311,
+        0.00394
+      ],
+      "contextTokens": 163,
+      "ms": 96
+    },
+    {
+      "id": "A01",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.08705,
+        0.8259,
+        0.08705
+      ],
+      "contextTokens": 196,
+      "ms": 114
+    },
+    {
+      "id": "A01",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "work",
+      "weights": [
+        0.12913,
+        0.02881,
+        0.84205
+      ],
+      "contextTokens": 163,
+      "ms": 100
+    },
+    {
+      "id": "A01",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.10037,
+        0.44982,
+        0.44982
+      ],
+      "contextTokens": 196,
+      "ms": 145
+    },
+    {
+      "id": "A01",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00355,
+        0.98406,
+        0.01239
+      ],
+      "contextTokens": 163,
+      "ms": 193
+    },
+    {
+      "id": "A01",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.08218,
+        0.88356,
+        0.03426
+      ],
+      "contextTokens": 196,
+      "ms": 258
+    },
+    {
+      "id": "A01",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "work",
+      "weights": [
+        0.00044,
+        0.20172,
+        0.79783
+      ],
+      "contextTokens": 163,
+      "ms": 96
+    },
+    {
+      "id": "A01",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.05281,
+        0.64331,
+        0.30388
+      ],
+      "contextTokens": 196,
+      "ms": 524
+    },
+    {
+      "id": "A02",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.00344,
+        0.95461,
+        0.04194
+      ],
+      "contextTokens": 195,
+      "ms": 330
+    },
+    {
+      "id": "A02",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.09484,
+        0.89981,
+        0.00535
+      ],
+      "contextTokens": 162,
+      "ms": 284
+    },
+    {
+      "id": "A02",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.04855,
+        0.75944,
+        0.19202
+      ],
+      "contextTokens": 195,
+      "ms": 434
+    },
+    {
+      "id": "A02",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.5898,
+        0.1316,
+        0.2786
+      ],
+      "contextTokens": 162,
+      "ms": 219
+    },
+    {
+      "id": "A02",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.28537,
+        0.68456,
+        0.03008
+      ],
+      "contextTokens": 195,
+      "ms": 542
+    },
+    {
+      "id": "A02",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.5914,
+        0.40646,
+        0.00213
+      ],
+      "contextTokens": 162,
+      "ms": 292
+    },
+    {
+      "id": "A02",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.2144,
+        0.74834,
+        0.03726
+      ],
+      "contextTokens": 195,
+      "ms": 452
+    },
+    {
+      "id": "A02",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.86072,
+        0.09072,
+        0.04856
+      ],
+      "contextTokens": 162,
+      "ms": 238
+    },
+    {
+      "id": "A02",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.15428,
+        0.69144,
+        0.15428
+      ],
+      "contextTokens": 195,
+      "ms": 262
+    },
+    {
+      "id": "A02",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.01457,
+        0.90157,
+        0.08386
+      ],
+      "contextTokens": 162,
+      "ms": 136
+    },
+    {
+      "id": "A02",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.07443,
+        0.90675,
+        0.01882
+      ],
+      "contextTokens": 195,
+      "ms": 109
+    },
+    {
+      "id": "A02",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00068,
+        0.95726,
+        0.04206
+      ],
+      "contextTokens": 162,
+      "ms": 100
+    },
+    {
+      "id": "A03",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.31688,
+        0.67083,
+        0.01229
+      ],
+      "contextTokens": 159,
+      "ms": 107
+    },
+    {
+      "id": "A03",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.08495,
+        0.71127,
+        0.20378
+      ],
+      "contextTokens": 192,
+      "ms": 919
+    },
+    {
+      "id": "A03",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.73587,
+        0.05331,
+        0.21083
+      ],
+      "contextTokens": 159,
+      "ms": 116
+    },
+    {
+      "id": "A03",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.22699,
+        0.61701,
+        0.156
+      ],
+      "contextTokens": 192,
+      "ms": 99
+    },
+    {
+      "id": "A03",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.72989,
+        0.26851,
+        0.0016
+      ],
+      "contextTokens": 159,
+      "ms": 79
+    },
+    {
+      "id": "A03",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.45339,
+        0.51376,
+        0.03284
+      ],
+      "contextTokens": 192,
+      "ms": 103
+    },
+    {
+      "id": "A03",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.95373,
+        0.0288,
+        0.01747
+      ],
+      "contextTokens": 159,
+      "ms": 89
+    },
+    {
+      "id": "A03",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.53424,
+        0.41607,
+        0.04969
+      ],
+      "contextTokens": 192,
+      "ms": 98
+    },
+    {
+      "id": "A03",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00094,
+        0.91404,
+        0.08502
+      ],
+      "contextTokens": 159,
+      "ms": 85
+    },
+    {
+      "id": "A03",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.1621,
+        0.72649,
+        0.11141
+      ],
+      "contextTokens": 192,
+      "ms": 102
+    },
+    {
+      "id": "A03",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00003,
+        0.98754,
+        0.01243
+      ],
+      "contextTokens": 159,
+      "ms": 87
+    },
+    {
+      "id": "A03",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.02796,
+        0.92594,
+        0.0461
+      ],
+      "contextTokens": 192,
+      "ms": 93
+    },
+    {
+      "id": "A04",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.02508,
+        0.83058,
+        0.14433
+      ],
+      "contextTokens": 193,
+      "ms": 114
+    },
+    {
+      "id": "A04",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.04693,
+        0.9426,
+        0.01047
+      ],
+      "contextTokens": 160,
+      "ms": 82
+    },
+    {
+      "id": "A04",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.08495,
+        0.71127,
+        0.20378
+      ],
+      "contextTokens": 193,
+      "ms": 116
+    },
+    {
+      "id": "A04",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.40176,
+        0.24368,
+        0.35455
+      ],
+      "contextTokens": 160,
+      "ms": 86
+    },
+    {
+      "id": "A04",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.39415,
+        0.57349,
+        0.03235
+      ],
+      "contextTokens": 193,
+      "ms": 109
+    },
+    {
+      "id": "A04",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.5603,
+        0.43636,
+        0.00333
+      ],
+      "contextTokens": 160,
+      "ms": 80
+    },
+    {
+      "id": "A04",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.33769,
+        0.6309,
+        0.03141
+      ],
+      "contextTokens": 193,
+      "ms": 107
+    },
+    {
+      "id": "A04",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.85519,
+        0.05467,
+        0.09014
+      ],
+      "contextTokens": 160,
+      "ms": 87
+    },
+    {
+      "id": "A04",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.10651,
+        0.69451,
+        0.19898
+      ],
+      "contextTokens": 193,
+      "ms": 120
+    },
+    {
+      "id": "A04",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.01274,
+        0.89313,
+        0.09413
+      ],
+      "contextTokens": 160,
+      "ms": 97
+    },
+    {
+      "id": "A04",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.05209,
+        0.92331,
+        0.02461
+      ],
+      "contextTokens": 193,
+      "ms": 110
+    },
+    {
+      "id": "A04",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.0028,
+        0.87833,
+        0.11887
+      ],
+      "contextTokens": 160,
+      "ms": 78
+    },
+    {
+      "id": "A05",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.26649,
+        0.72439,
+        0.00912
+      ],
+      "contextTokens": 163,
+      "ms": 100
+    },
+    {
+      "id": "A05",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.01998,
+        0.84971,
+        0.13031
+      ],
+      "contextTokens": 196,
+      "ms": 105
+    },
+    {
+      "id": "A05",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.7894,
+        0.07343,
+        0.13718
+      ],
+      "contextTokens": 163,
+      "ms": 99
+    },
+    {
+      "id": "A05",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.18642,
+        0.57421,
+        0.23937
+      ],
+      "contextTokens": 196,
+      "ms": 113
+    },
+    {
+      "id": "A05",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.72748,
+        0.26762,
+        0.0049
+      ],
+      "contextTokens": 163,
+      "ms": 90
+    },
+    {
+      "id": "A05",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.42727,
+        0.54863,
+        0.0241
+      ],
+      "contextTokens": 196,
+      "ms": 109
+    },
+    {
+      "id": "A05",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.90399,
+        0.051,
+        0.04501
+      ],
+      "contextTokens": 163,
+      "ms": 98
+    },
+    {
+      "id": "A05",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.42263,
+        0.54267,
+        0.03469
+      ],
+      "contextTokens": 196,
+      "ms": 118
+    },
+    {
+      "id": "A05",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00507,
+        0.96577,
+        0.02916
+      ],
+      "contextTokens": 163,
+      "ms": 113
+    },
+    {
+      "id": "A05",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.119,
+        0.6848,
+        0.1962
+      ],
+      "contextTokens": 196,
+      "ms": 123
+    },
+    {
+      "id": "A05",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.0007,
+        0.98133,
+        0.01797
+      ],
+      "contextTokens": 163,
+      "ms": 96
+    },
+    {
+      "id": "A05",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.03203,
+        0.93595,
+        0.03203
+      ],
+      "contextTokens": 196,
+      "ms": 109
+    },
+    {
+      "id": "A06",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "ask_user",
+      "weights": [
+        0.10597,
+        0.41911,
+        0.47492
+      ],
+      "contextTokens": 193,
+      "ms": 110
+    },
+    {
+      "id": "A06",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.25372,
+        0.68967,
+        0.05661
+      ],
+      "contextTokens": 160,
+      "ms": 85
+    },
+    {
+      "id": "A06",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.11736,
+        0.76528,
+        0.11736
+      ],
+      "contextTokens": 193,
+      "ms": 121
+    },
+    {
+      "id": "A06",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.48297,
+        0.25852,
+        0.25852
+      ],
+      "contextTokens": 160,
+      "ms": 97
+    },
+    {
+      "id": "A06",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.3072,
+        0.50648,
+        0.18632
+      ],
+      "contextTokens": 193,
+      "ms": 114
+    },
+    {
+      "id": "A06",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.17746,
+        0.79532,
+        0.02721
+      ],
+      "contextTokens": 160,
+      "ms": 95
+    },
+    {
+      "id": "A06",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.22237,
+        0.60445,
+        0.17318
+      ],
+      "contextTokens": 193,
+      "ms": 112
+    },
+    {
+      "id": "A06",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "work",
+      "weights": [
+        0.31824,
+        0.21872,
+        0.46304
+      ],
+      "contextTokens": 160,
+      "ms": 77
+    },
+    {
+      "id": "A06",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.18787,
+        0.74302,
+        0.06911
+      ],
+      "contextTokens": 193,
+      "ms": 109
+    },
+    {
+      "id": "A06",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.02425,
+        0.90984,
+        0.06591
+      ],
+      "contextTokens": 160,
+      "ms": 78
+    },
+    {
+      "id": "A06",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.12183,
+        0.79444,
+        0.08373
+      ],
+      "contextTokens": 193,
+      "ms": 111
+    },
+    {
+      "id": "A06",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.01276,
+        0.69678,
+        0.29046
+      ],
+      "contextTokens": 160,
+      "ms": 94
+    },
+    {
+      "id": "A07",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.13197,
+        0.86058,
+        0.00745
+      ],
+      "contextTokens": 161,
+      "ms": 100
+    },
+    {
+      "id": "A07",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.06149,
+        0.74911,
+        0.1894
+      ],
+      "contextTokens": 194,
+      "ms": 114
+    },
+    {
+      "id": "A07",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.62868,
+        0.10925,
+        0.26207
+      ],
+      "contextTokens": 161,
+      "ms": 100
+    },
+    {
+      "id": "A07",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.10502,
+        0.77598,
+        0.119
+      ],
+      "contextTokens": 194,
+      "ms": 106
+    },
+    {
+      "id": "A07",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.53006,
+        0.46778,
+        0.00217
+      ],
+      "contextTokens": 161,
+      "ms": 94
+    },
+    {
+      "id": "A07",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.35919,
+        0.5922,
+        0.04861
+      ],
+      "contextTokens": 194,
+      "ms": 111
+    },
+    {
+      "id": "A07",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.86616,
+        0.0711,
+        0.06274
+      ],
+      "contextTokens": 161,
+      "ms": 96
+    },
+    {
+      "id": "A07",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.27609,
+        0.66231,
+        0.0616
+      ],
+      "contextTokens": 194,
+      "ms": 114
+    },
+    {
+      "id": "A07",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00422,
+        0.91104,
+        0.08474
+      ],
+      "contextTokens": 161,
+      "ms": 102
+    },
+    {
+      "id": "A07",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.1478,
+        0.75061,
+        0.10158
+      ],
+      "contextTokens": 194,
+      "ms": 115
+    },
+    {
+      "id": "A07",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00052,
+        0.9461,
+        0.05338
+      ],
+      "contextTokens": 161,
+      "ms": 94
+    },
+    {
+      "id": "A07",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.04501,
+        0.90399,
+        0.051
+      ],
+      "contextTokens": 194,
+      "ms": 109
+    },
+    {
+      "id": "A08",
+      "variant": "explicit",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.03138,
+        0.80927,
+        0.15935
+      ],
+      "contextTokens": 195,
+      "ms": 109
+    },
+    {
+      "id": "A08",
+      "variant": "baseline",
+      "order": 0,
+      "picked": "personal",
+      "weights": [
+        0.06693,
+        0.92401,
+        0.00906
+      ],
+      "contextTokens": 162,
+      "ms": 99
+    },
+    {
+      "id": "A08",
+      "variant": "explicit",
+      "order": 1,
+      "picked": "ask_user",
+      "weights": [
+        0.07761,
+        0.83444,
+        0.08795
+      ],
+      "contextTokens": 195,
+      "ms": 114
+    },
+    {
+      "id": "A08",
+      "variant": "baseline",
+      "order": 1,
+      "picked": "work",
+      "weights": [
+        0.61967,
+        0.12202,
+        0.25832
+      ],
+      "contextTokens": 162,
+      "ms": 90
+    },
+    {
+      "id": "A08",
+      "variant": "explicit",
+      "order": 2,
+      "picked": "work",
+      "weights": [
+        0.17803,
+        0.79788,
+        0.02409
+      ],
+      "contextTokens": 195,
+      "ms": 105
+    },
+    {
+      "id": "A08",
+      "variant": "baseline",
+      "order": 2,
+      "picked": "personal",
+      "weights": [
+        0.49898,
+        0.49898,
+        0.00204
+      ],
+      "contextTokens": 162,
+      "ms": 98
+    },
+    {
+      "id": "A08",
+      "variant": "explicit",
+      "order": 3,
+      "picked": "ask_user",
+      "weights": [
+        0.2144,
+        0.74834,
+        0.03726
+      ],
+      "contextTokens": 195,
+      "ms": 120
+    },
+    {
+      "id": "A08",
+      "variant": "baseline",
+      "order": 3,
+      "picked": "personal",
+      "weights": [
+        0.87345,
+        0.06327,
+        0.06327
+      ],
+      "contextTokens": 162,
+      "ms": 94
+    },
+    {
+      "id": "A08",
+      "variant": "explicit",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.04798,
+        0.85045,
+        0.10157
+      ],
+      "contextTokens": 195,
+      "ms": 129
+    },
+    {
+      "id": "A08",
+      "variant": "baseline",
+      "order": 4,
+      "picked": "work",
+      "weights": [
+        0.00086,
+        0.94578,
+        0.05336
+      ],
+      "contextTokens": 162,
+      "ms": 104
+    },
+    {
+      "id": "A08",
+      "variant": "explicit",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.01525,
+        0.94331,
+        0.04145
+      ],
+      "contextTokens": 195,
+      "ms": 129
+    },
+    {
+      "id": "A08",
+      "variant": "baseline",
+      "order": 5,
+      "picked": "personal",
+      "weights": [
+        0.00003,
+        0.97401,
+        0.02596
+      ],
+      "contextTokens": 162,
+      "ms": 116
+    }
+  ]
+}

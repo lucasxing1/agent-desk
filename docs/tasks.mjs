@@ -32,6 +32,9 @@ export const agenda =
 export function dayAfter(date = new Date()) {
   const d = new Date(date);
   d.setDate(d.getDate() + 1);
+  return localDate(d);
+}
+export function localDate(d = new Date()) {
   return [
     d.getFullYear(),
     String(d.getMonth() + 1).padStart(2, "0"),
@@ -184,10 +187,13 @@ export function events(data) {
   });
   return result.sort((a, b) => a.start - b.start);
 }
-export function preferences(input) {
+export function preferences(input, now = new Date()) {
   const { goal, title, date } = input;
   const q = goal
     .normalize("NFKC")
+    .replace(/\b(?:half (?:an? )?hour|30\s*min)\b/gi, "30 minutes")
+    .replace(/\b(?:an?|one|a free|one free) hour\b/gi, "60 minutes")
+    .replace(/\btwo hours\b/gi, "120 minutes")
     .replace(/一个半小时/g, "90分钟")
     .replace(/半(?:个)?小时/g, "30分钟")
     .replace(/一(?:个)?小时/g, "60分钟")
@@ -226,13 +232,22 @@ export function preferences(input) {
   )
     throw Error("请选择有效日期。");
   if (
-    !/安排|找|空档|学习|专注|留出|腾出|日程|排个|时间|阅读|分钟|小时|find|schedule|book|minutes?|slot|focus/i.test(
+    !/安排|找|空档|空闲|学习|专注|留出|腾出|日程|排个|时间|阅读|分钟|小时|find|schedule|book|minutes?|slot|gap|focus/i.test(
       q,
     )
   )
     throw Error("请告诉我想为哪件事腾出时间。");
+  const today = localDate(now);
+  const sameDay = date === today;
   if (
-    /后天|下周|今晚|今天|昨天|周[一二三四五六日天]|星期|每日|每天|每周|上周|明晚|上午\d|下午\d|\d+\s*[点时:]\s*\d*|[早晚]上|早晨|晚上|夜里|today|tonight|next week|[a-z]+day\b/i.test(
+    (/今天|\btoday\b/i.test(q) && !sameDay) ||
+    /(?:今天|today).{0,20}(?:明天|tomorrow)|(?:明天|tomorrow).{0,20}(?:今天|today)/i.test(
+      q,
+    )
+  )
+    throw Error("日期和目标不一致，请确认日期栏或删除相对日期。");
+  if (
+    /后天|下周|今晚|昨天|周[一二三四五六日天]|星期|每日|每天|每周|上周|明晚|上午\d|下午\d|\d+\s*[点时:]\s*\d*|[早晚]上|早晨|晚上|夜里|tonight|next week|(?:mon|tues|wednes|thurs|fri|satur|sun)day\b/i.test(
       q,
     )
   )
@@ -249,6 +264,18 @@ export function preferences(input) {
     title,
     duration,
     buffer: input.buffer,
+    ...(sameDay
+      ? {
+          notBefore:
+            Math.ceil(
+              (now.getHours() * 60 +
+                now.getMinutes() +
+                now.getSeconds() / 60 +
+                now.getMilliseconds() / 60000) /
+                5,
+            ) * 5,
+        }
+      : {}),
     period: am ? "am" : pm ? "pm" : input.period,
   };
 }
@@ -264,7 +291,7 @@ export function slots(pref, meetings) {
           ];
   const out = [];
   for (const [begin, limit] of blocks) {
-    let cursor = begin;
+    let cursor = Math.max(begin, pref.notBefore ?? 0);
     const add = (until) => {
       if (cursor + pref.duration <= until)
         out.push({
@@ -318,7 +345,7 @@ export function titleFromGoal(goal) {
   const part = goal
     .normalize("NFKC")
     .match(
-      /(?:\d+\s*(?:分钟|个?小时)|半小时|一小时|两小时)\s*(?:来|去|用来)?([^，。！？,;；.]{2,55})/,
+      /(?:\d+\s*(?:分钟|个?小时)|半小时|一个?小时|两个?小时)\s*(?:来|去|用来)?([^，。！？,;；.]{2,55})/,
     );
   if (!part) return "";
   const title = part[1].trim().replace(/(?:的)?时间(?:段)?$/, "");

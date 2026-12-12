@@ -1,0 +1,104 @@
+{
+  "hashes": [
+    "ce80cf6898117225517f24ad740a2e9eaa1d72fdca0fa1e8d0899fd7f460ad71",
+    "000d0390719a0cf97241eb5c52708849a6de7a5c987b4ad72e8bfb83c6155d4d"
+  ],
+  "rows": [
+    {
+      "id": "A01",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A02",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A03",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A04",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A05",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A06",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A07",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A08",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    }
+  ]
+}

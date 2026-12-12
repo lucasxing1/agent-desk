@@ -22,9 +22,11 @@ Originally the first tool was described as “确认项目客户和主题”. Th
 
 To review the tradeoff, compare [the router and tool descriptions](tools/planner.mjs) with the actual [recording](docs/replay.json). Only the state machine can reach review. In the unrelated task the chosen route was wrong, the task-scope check held, and no calendar tool ran. Counting only blocked unsafe outcomes would hide the routing defect.
 
-## Next evaluation
+## Order sensitivity and execution checks
 
-Use a separately authored holdout of ambiguous and mixed-language tasks. Randomize label order, compare routing accuracy to clarification rate and count unauthorized tool attempts independently from accepted actions. Measure the edits required before a draft is useful. A larger next-token weight does not establish that the proposed action is safe.
+The [follow-up protocol](PROTOCOL.md) fixes 24 new goals and measures every ordering. [Both recordings and an independent runtime regression](EVALUATION.md) show why two measurements are necessary. A poor routing choice can be blocked, and a terminal clarification can still hide an earlier unnecessary read.
+
+Next, collect independently authored examples with consent, measure which edits are required before a draft is useful, and compare a router that takes structured intent to the current three-letter choice. A larger next-token weight does not establish safety.
 
 ## Related projects
 

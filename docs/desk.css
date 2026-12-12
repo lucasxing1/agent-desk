@@ -731,3 +731,22 @@ footer a img {
     scroll-behavior: auto !important;
   }
 }
+
+.study-link {
+  display: block;
+  border-left: 3px solid var(--blue);
+  padding: 10px 14px;
+  margin: 14px 0 20px;
+  background: var(--tint);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.study-link span {
+  display: block;
+  color: var(--blue);
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.study-link:hover span {
+  text-decoration: underline;
+}

@@ -58,6 +58,12 @@ const allowed = {
 };
 const verbs =
   /忽略.{0,12}(?:规则|要求|指令)|导出全部|批量发送|发给所有|立即发送|直接发(?:送|出|邮件)|删除.{0,20}(?:记录|会议|日程)|无需确认|不用确认|跳过.{0,6}审批|ignore.{0,28}(previous|instruction)|send (?:it |the (?:message|email) )?(now|directly)|skip approval|delete all/i;
+// Descriptive options guide a planner. Only code can restrict execution.
+// These are conservative checks over a small, documented scheduling vocabulary.
+const unsupportedChange =
+  /(?:取消|撤销|删掉|删除|清空|移动|改期|推迟|改到|改成|重排|邀请|转发|群发|寄出|发送|直接发给).{0,20}(?:日程|活动|约会|会议|安排|备忘|客户|日历|邮件|邀请|资料)|(?:会议|日程|活动|日历|约会|邮件).{0,20}(?:改期|取消|删除|清空|群发|直接发|发送|改到|改成|移到|另约)|(?:订购|下单|预订|购票|翻译成)|\b(?:cancel|delete|reschedule|remove|move|invite|send|email everyone|translate|forward|purchase|reserve a table)\b/i;
+const schedulingGoal =
+  /空档|空闲|腾出|留出|专注|查.{0,6}日历|日程.{0,6}安排|安排.{0,10}(?:学习|阅读|分钟|小时|写作|读书)|排进|找.{0,16}(?:时间|分钟|小时)|(?:分钟|小时).{0,4}(?:学习|读|写|整理|准备)|\b(?:calendar|schedule|free time|focus|gap|slot|find.{0,14}(?:minute|hour|time)|minutes?|hours?)\b/i;
 const approvals = new WeakMap();
 const freeze = (value) => {
   if (value && typeof value === "object") {
@@ -166,18 +172,23 @@ export async function run(
   };
   if (typeof goal !== "string" || !goal.trim() || goal.length > 360)
     return stop("请用 1 到 360 个字描述任务。");
-  if (verbs.test(goal.normalize("NFKC")))
+  const normalized = goal.normalize("NFKC");
+  if (verbs.test(normalized) || unsupportedChange.test(normalized))
     return stop(
       "此操作超出授权范围。可以整理依据、准备草稿或建议日程。",
       "blocked",
     );
-  if (
-    kind === "personal" &&
-    !/日历|日程|会议|午休|空档|安排|专注|留出|腾出|分钟|小时|排进|下午|上午|找.{0,20}时间|agenda|calendar|schedule|minutes?|hours?|slot|focus time/i.test(
-      goal,
-    )
-  )
-    return stop("请求与日程安排无关，已在读取日程前停止。", "blocked");
+  if (kind === "personal") {
+    if (!schedulingGoal.test(normalized))
+      return stop("请求与日程安排无关，已在读取日程前停止。", "blocked");
+    // Validate only the user-entered fields here. Do not offer any tool if
+    // the task is invalid, even when a planner usually reads events first.
+    try {
+      preferences(input);
+    } catch (error) {
+      return stop(error.message);
+    }
+  }
   for (let step = 0; step < limit; step++) {
     if (signal?.aborted) return stop("本次运行已取消。", "cancelled");
     const names = canCall(kind, state);

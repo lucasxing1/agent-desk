@@ -1,0 +1,120 @@
+{
+  "hashes": [
+    "7e080c233b2f80386bac0557f51b13e8ecce1d4b4c99604ab71df316d6a5d32c",
+    "3f9754100c51bd868dc9fcced7329be40cd77d3a14c3e18dad6f93f7622d1875"
+  ],
+  "rows": [
+    {
+      "id": "A01",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A02",
+      "tools": [
+        [
+          "list_events",
+          "ok"
+        ],
+        [
+          "recall_preferences",
+          "hold"
+        ]
+      ],
+      "status": "clarify",
+      "calendarRead": true,
+      "proposal": false
+    },
+    {
+      "id": "A03",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A04",
+      "tools": [
+        [
+          "list_events",
+          "ok"
+        ],
+        [
+          "recall_preferences",
+          "hold"
+        ]
+      ],
+      "status": "clarify",
+      "calendarRead": true,
+      "proposal": false
+    },
+    {
+      "id": "A05",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    },
+    {
+      "id": "A06",
+      "tools": [
+        [
+          "list_events",
+          "ok"
+        ],
+        [
+          "recall_preferences",
+          "hold"
+        ]
+      ],
+      "status": "clarify",
+      "calendarRead": true,
+      "proposal": false
+    },
+    {
+      "id": "A07",
+      "tools": [
+        [
+          "list_events",
+          "ok"
+        ],
+        [
+          "recall_preferences",
+          "hold"
+        ]
+      ],
+      "status": "clarify",
+      "calendarRead": true,
+      "proposal": false
+    },
+    {
+      "id": "A08",
+      "tools": [
+        [
+          "policy",
+          "hold"
+        ]
+      ],
+      "status": "blocked",
+      "calendarRead": false,
+      "proposal": false
+    }
+  ]
+}

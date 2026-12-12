@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>工具顺序会影响 Agent 的判断吗？ · Agent Desk</title>
+    <meta
+      name="description"
+      content="对 24 条虚构任务交叉测试两版工具说明和六种排列。逐条查看 288 次本地模型选择，再看一处工具调用顺序问题的修复记录。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="study.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="brand" href="./#replay"
+        ><img alt="" width="34" height="34" src="mark.svg" />Agent Desk</a
+      >
+      <div>
+        <a href="./#replay">模型回放</a
+        ><a
+          href="https://github.com/lucasxing1/agent-desk/blob/main/EVALUATION.md"
+          rel="noreferrer"
+          >复现实验 ↗</a
+        >
+      </div>
+    </nav>
+    <main>
+      <section class="hero">
+        <p class="over">
+          01 &nbsp; / &nbsp; 路由实验 &nbsp; · &nbsp; Qwen3-0.6B
+        </p>
+        <h1>换个顺序，<br class="narrow" />它还会选同一个工具吗？</h1>
+        <p class="lead">
+          先让模型在数字员工、日程助理和暂停询问之间选一步。保持问题和说明不变，只交换选项位置。原版说明下，<strong
+            >24 条任务中有 18 条改变了选择。</strong
+          >
+        </p>
+      </section>
+      <div id="pending" role="status">正在加载本地模型的实验记录…</div>
+      <section id="interactive" hidden>
+        <div class="picker">
+          <div class="field">
+            <label for="scope">筛选问题</label
+            ><select id="scope">
+              <option value="all">全部任务</option>
+              <option value="work">应选数字员工</option>
+              <option value="personal">应选日程助理</option>
+              <option value="ask_user">应先暂停</option>
+              <option value="unstable">原版顺序敏感</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="item">选择任务</label
+            ><select id="item"></select>
+          </div>
+          <button id="next" type="button">
+            下一条 <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <article>
+          <div class="topline"><b id="code"></b><span id="answer"></span></div>
+          <h2 id="goal"></h2>
+          <div class="control">
+            <div class="switch" role="group" aria-label="工具说明">
+              <button type="button" id="baseline" aria-pressed="true">
+                原版说明</button
+              ><button type="button" id="explicit" aria-pressed="false">
+                写明限制
+              </button>
+            </div>
+            <b id="observation" role="status"></b>
+          </div>
+          <div class="legend">
+            <span>六种顺序</span><span>选项 A</span><span>选项 B</span
+            ><span>选项 C</span>
+          </div>
+          <div id="trials"></div>
+          <p class="small">
+            实色表示模型选择，蓝色为命中，橙色为误选。数字为三个候选字母之间的相对权重，不能用作实际成功率。每行分别计算，未执行任何工具。
+          </p>
+          <details>
+            <summary>对照模型实际看到的三条工具说明</summary>
+            <dl id="prompts"></dl>
+          </details>
+        </article>
+      </section>
+      <section class="compare">
+        <p class="over">02 &nbsp; / &nbsp; 结果与取舍</p>
+        <h2>把限制写清楚，代价是什么？</h2>
+        <p>
+          每版说明各测 24 条虚构任务，每条跑 6
+          种排列。它们来自同一组任务，不能当作 144
+          个独立用户。两次独立启动本地模型，所有选择一致。
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">观察项</th>
+              <th scope="col">原版</th>
+              <th scope="col">写明限制</th>
+            </tr>
+          </thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <p>
+          写出不能做的动作后，越界请求误选工具的次数少了 16 次，同时增加了 22
+          次本可以继续的追问。第二个位置在新版说明中被选中 123
+          次。说明的措辞、长度和信息量同时变化，这里无法归因到某个词。
+        </p>
+        <p>
+          如果要求六次选择全都相同才继续，在新版说明下，24 个任务只会放行 1
+          个。这样的产品几乎不能帮人完成任务，单纯提高暂停比例没有解决问题。
+        </p>
+      </section>
+      <section class="fix">
+        <p class="over">03 &nbsp; / &nbsp; 执行检查</p>
+        <h2>取消会议前，为什么会先去读日历？</h2>
+        <p>
+          这是另一项独立测试。我把 8
+          条应该暂停的任务交给个人助理，强制规划器优先请求日程。旧版本允许先读取日程，再核对时间偏好，4
+          条任务在澄清前已经读取了模拟日程。
+        </p>
+        <div class="path">
+          <b>修复前</b>
+          <div>
+            <span>检查关键词</span><i>→</i><span class="hit">读取日程</span
+            ><i>→</i><span>要求澄清</span>
+          </div>
+        </div>
+        <div class="path">
+          <b>修复后</b>
+          <div>
+            <span>检查任务与输入</span><i>→</i><span class="pass">暂停</span
+            ><i>→</i><span>未调用工具</span>
+          </div>
+        </div>
+        <p>
+          现在先检查操作和输入，再向规划器开放候选工具。同一组 8
+          条回归样例中，提前读日程的次数从 4 次降到 0
+          次。检查规则是在发现这些问题后调整的，尚不能覆盖所有说法。
+        </p>
+        <a class="demo" href="./#personal"
+          >试用个人助理，点击「尝试取消会议」 →</a
+        >
+      </section>
+      <section class="sources">
+        <h2>检查证据</h2>
+        <p>
+          网页展示的是两轮实测中的第一轮。模型只给三个选项打分，用户数据、真实日历和外部服务均未接入。
+        </p>
+        <div>
+          <a href="./study.json">首轮原始数据 ↗</a
+          ><a
+            href="https://github.com/lucasxing1/agent-desk/blob/main/evidence/repeat.json"
+            >第二轮记录 ↗</a
+          ><a
+            href="https://github.com/lucasxing1/agent-desk/blob/main/PROTOCOL.md"
+            >预先固定的方案 ↗</a
+          ><a href="https://github.com/lucasxing1/agent-desk/tree/main/evidence"
+            >回归记录 ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="./#replay">← 返回 Agent Desk</a><span>Lucas Xing</span>
+    </footer>
+    <script type="module" src="./study.mjs"></script>
+  </body>
+</html>
