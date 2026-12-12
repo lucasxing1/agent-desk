@@ -8,7 +8,7 @@
 
 ## Try interrupting a task
 
-[Save a focus plan and resume it after a meeting appears](https://lucasxing1.github.io/agent-desk/resume.html). The 10:00 slot is no longer available. The assistant checks the current calendar and moves the proposal to 15:00. A second tab can invalidate the first tab’s suggestion. Only the latest revision can request a local download, and only after your review.
+[Save a focus plan and resume it after a meeting appears](https://lucasxing1.github.io/agent-desk/resume.html?lang=en). The 10:00 slot is no longer available. The assistant checks the current calendar and moves the proposal to 15:00. A second tab can invalidate the first tab’s suggestion. Only the latest revision can request a local download, and only after your review.
 
 [Design and limits](RESUME.md) · [Task state](docs/resume-core.mjs) · [IndexedDB transaction](docs/resume-store.mjs) · [27 schedule combinations and failure tests](tests/resume.test.mjs)
 
@@ -18,7 +18,7 @@
 2. **Protect your focus time.** In the scheduler, set the meeting buffer to 10 minutes. The first 45-minute slot moves from 10:00 to 15:10. Optionally save the two preferences on this device. Clear them from the same panel.
 3. **Inspect a bad route.** A local model routed a request for fruit salad to the calendar. A separate scope check blocked access before the calendar tool ran. Open case 06 in the replay and expand the candidate list.
 
-The web UI is Chinese. Its default planner is deterministic. All examples are fictional. You can change inputs without sending them to an inference service. The replay contains recorded choices from local inference, including the mistake. To make new model calls, use the local MLX option or the command-line adapter.
+The interruption demo is available in English and Chinese. The other demos use a Chinese interface. The default planner is deterministic. All examples are fictional. You can change inputs without sending them to an inference service. The replay contains recorded choices from local inference, including the mistake. To make new model calls, use the local MLX option or the command-line adapter.
 
 ## Run it
 

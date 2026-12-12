@@ -11,6 +11,51 @@ import {
 } from "./resume-core.mjs";
 const $ = (id) => document.getElementById(id),
   field = (id) => Number($(id).value);
+const english = new URL(location.href).searchParams.get("lang") === "en";
+const tr = (zh, en) => (english ? en : zh);
+if (english) {
+  document.documentElement.lang = "en";
+  for (const el of document.querySelectorAll("[data-en]"))
+    el.textContent = el.dataset.en;
+  $("plot").setAttribute("aria-label", "Planned and updated time slots");
+  $("language").textContent = "中文";
+  $("language").lang = "zh-CN";
+  $("language").setAttribute("aria-label", "切换为中文");
+  $("language").href = "resume.html";
+}
+function explainFailure(error) {
+  if (!english)
+    return error?.name === "Error"
+      ? error.message
+      : "暂存不可用，请检查浏览器的本地存储权限。";
+  const msg = String(error?.message || "");
+  if (/过期|日期|开始时间/.test(msg))
+    return "This task expired or the date changed. Clear it and start again.";
+  if (/已发生变化|最新建议/.test(msg))
+    return "Another tab changed this task. Reload it and review the latest suggestion.";
+  if (/无法识别/.test(msg))
+    return "This task is invalid. Clear it and start again.";
+  return "Could not save or restore the task. Check browser storage and try again.";
+}
+function reasonFor(plan) {
+  if (!english)
+    return (
+      plan.trace.find((step) => step.tool === "find_slots")?.detail ||
+      plan.reason
+    );
+  return plan.slot
+    ? "The earliest opening is " +
+        plan.slot +
+        ". Lunch and meeting buffers are reserved."
+    : "No continuous slot fits. Existing meetings stay in place. Try a shorter session or another scenario.";
+}
+function addedEvent(item) {
+  if (!item.added) return tr("没有新增安排。", "No new events.");
+  if (!english) return "新增 " + item.added + "。";
+  return item.change === "full"
+    ? "Added training from 09:00 to 18:00."
+    : "A new meeting takes " + item.before.slot + ".";
+}
 let store,
   raw = null,
   review,
@@ -50,7 +95,7 @@ function draw(label, range, added) {
   const head = element("div", "", "axis-head");
   head.append(
     element("span", label),
-    element("strong", range || "没有可用时段"),
+    element("strong", range || tr("没有可用时段", "No opening")),
   );
   const bar = element("div", "", "bar");
   const segment = (from, to, kind) => {
@@ -77,13 +122,17 @@ function failed(error) {
   screen("repair");
   $("clear").hidden = typeof raw !== "string";
   $("legend").hidden = true;
-  $("dateLabel").textContent = "暂存需要核对";
-  const detail =
-    error?.name === "Error"
-      ? error.message
-      : "暂存不可用，请检查浏览器的本地存储权限。";
-  status("暂停", "请重新核对", detail);
-  log("暂存未通过检查", "不会沿用旧建议，也不会自动下载文件。", "hold");
+  $("dateLabel").textContent = tr("暂存需要核对", "Check saved task");
+  const detail = explainFailure(error);
+  status(tr("暂停", "On hold"), tr("请重新核对", "Check again"), detail);
+  log(
+    tr("暂存未通过检查", "Could not verify the task"),
+    tr(
+      "不会沿用旧建议，也不会自动下载文件。",
+      "The old suggestion is invalid. No file was downloaded.",
+    ),
+    "hold",
+  );
   note(detail);
 }
 async function locked(fn) {
@@ -104,17 +153,33 @@ async function initial() {
   screen("first");
   const p = await preview(field("duration"), field("buffer"));
   $("dateLabel").textContent = p.day + "　·　09:00–18:00";
-  draw("原计划", p.slot);
+  draw(tr("原计划", "Original plan"), p.slot);
   $("persistence").textContent = durable
-    ? "点击后只在本机暂存演示参数，最多 20 分钟。"
-    : "无法使用持久存储，只能在本页模拟。刷新后会丢失任务。";
+    ? tr(
+        "点击后只在本机暂存演示参数，最多 20 分钟。",
+        "Save only the demo settings on this device for up to 20 minutes.",
+      )
+    : tr(
+        "无法使用持久存储，只能在本页模拟。刷新后会丢失任务。",
+        "Storage is unavailable. You can try this in the current tab. Refreshing will clear the task.",
+      );
   status(
-    "预览",
+    tr("预览", "Preview"),
     p.slot,
-    "先暂存。恢复前可以选择插入临时会议、保持不变，或加入全天培训。",
+    tr(
+      "先暂存。恢复前可以选择插入临时会议、保持不变，或加入全天培训。",
+      "Pause the task first. Then add a meeting, keep the day unchanged or try a full day of training.",
+    ),
   );
-  log("找到一个可用时段", p.trace.find((x) => x.tool === "find_slots").detail);
-  log("等你决定是否暂存", "还没保存任务，也没有写入日历。", "review");
+  log(tr("找到一个可用时段", "Found a time slot"), reasonFor(p));
+  log(
+    tr("等你决定是否暂存", "Waiting for you to save"),
+    tr(
+      "还没保存任务，也没有写入日历。",
+      "Nothing has been saved or added to a calendar.",
+    ),
+    "review",
+  );
 }
 function showDeadline(view) {
   const time = new Date(view.expires).toLocaleTimeString("zh-CN", {
@@ -124,8 +189,16 @@ function showDeadline(view) {
     second: "2-digit",
   });
   $("expiry").textContent = durable
-    ? "有效至本地时间 " + time + "，过期后需清除再开始。"
-    : "本页模拟，刷新后任务会丢失。";
+    ? tr(
+        "有效至本地时间 " + time + "，过期后需清除再开始。",
+        "Saved until " +
+          time +
+          " local time. Clear expired tasks to start again.",
+      )
+    : tr(
+        "本页模拟，刷新后任务会丢失。",
+        "This example is temporary. Refreshing clears it.",
+      );
 }
 async function restore() {
   raw = await store.read();
@@ -136,21 +209,41 @@ async function restore() {
   screen("later");
   const v = await inspect(raw);
   $("dateLabel").textContent =
-    v.day + "　·　" + v.duration + " 分钟，会议间隔 " + v.buffer + " 分钟";
-  $("revision").textContent = "版本 " + v.revision;
-  draw("暂存前", v.before.slot);
+    v.day +
+    " · " +
+    v.duration +
+    tr(" 分钟，会议间隔 ", " min · Buffer ") +
+    v.buffer +
+    tr(" 分钟", " min");
+  $("revision").textContent = tr("版本 ", "Revision ") + v.revision;
+  draw(tr("暂存前", "Before pause"), v.before.slot);
   showDeadline(v);
   status(
-    "已暂停",
+    tr("已暂停", "Paused"),
     v.before.slot,
-    "这是暂存前的建议。现在要重新读取模拟日程，核对这个空档是否还在。",
+    tr(
+      "这是暂存前的建议。现在要重新读取模拟日程，核对这个空档是否还在。",
+      "This was the original suggestion. Resume to see if the time still works.",
+    ),
   );
-  log("已保留学习任务", "只存演示参数，旧提案没有确认权限。");
   log(
-    "等你恢复",
+    tr("已保留学习任务", "Study plan saved"),
+    tr(
+      "只存演示参数，旧提案没有确认权限。",
+      "Only demo settings are saved. Old suggestions cannot be approved.",
+    ),
+  );
+  log(
+    tr("等你恢复", "Waiting to resume"),
     durable
-      ? "现在可以刷新页面，或直接选择日程变化再恢复。"
-      : "请直接选择日程变化再恢复。",
+      ? tr(
+          "现在可以刷新页面，或直接选择日程变化再恢复。",
+          "Try refreshing this page. Choose what changed, then resume the task.",
+        )
+      : tr(
+          "请直接选择日程变化再恢复。",
+          "Choose what changed, then resume the task.",
+        ),
     "review",
   );
 }
@@ -161,35 +254,58 @@ async function replan() {
   raw = item.raw;
   review = item;
   const { before, after } = item;
-  $("revision").textContent = "版本 " + item.revision;
-  draw("暂存前", before.slot);
-  draw("重新检查", after.slot, item.added);
+  $("revision").textContent = tr("版本 ", "Revision ") + item.revision;
+  draw(tr("暂存前", "Before pause"), before.slot);
+  draw(tr("重新检查", "After checking"), after.slot, item.added);
   status(
-    after.slot ? "请重新确认" : "需要调整",
-    after.slot || "没有空档",
+    after.slot
+      ? tr("请重新确认", "Review again")
+      : tr("需要调整", "Adjust plan"),
+    after.slot || tr("没有空档", "No opening"),
     !after.slot
-      ? after.reason
+      ? english
+        ? reasonFor(after)
+        : after.reason
       : item.moved
-        ? "临时会议占用了 " +
-          before.slot +
-          "。我重新查了空档，换成了仍能完成计划的时段。"
-        : "最新日程没有变化。重新检查后，原来的时段仍然可用。",
+        ? tr(
+            "临时会议占用了 " +
+              before.slot +
+              "。我重新查了空档，换成了仍能完成计划的时段。",
+            "A meeting took " +
+              before.slot +
+              ". I checked your schedule again and found a new slot. Does it work for you?",
+          )
+        : tr(
+            "最新日程没有变化。重新检查后，原来的时段仍然可用。",
+            "Your schedule is unchanged. I checked again and the original time is still free.",
+          ),
   );
-  log("恢复任务", "已核对日期、有效期和本地版本。旧建议无法导出。");
   log(
-    "重新读取模拟日程",
-    item.added ? "新增 " + item.added + "。" : "没有新增安排。",
+    tr("恢复任务", "Resumed the task"),
+    tr(
+      "已核对日期、有效期和本地版本。旧建议无法导出。",
+      "Checked the date, expiry and revision. Old proposals are no longer valid.",
+    ),
   );
+  log(tr("重新读取模拟日程", "Checked the sample calendar"), addedEvent(item));
   log(
-    "再查一次空档",
-    after.trace.find((t) => t.tool === "find_slots")?.detail || after.reason,
+    tr("再查一次空档", "Searched again"),
+    reasonFor(after),
     after.slot ? "" : "hold",
   );
   log(
-    after.slot ? "等待本人确认" : "停止生成提案",
     after.slot
-      ? "确认仅对本次检查有效。"
-      : "原有会议全部保留。请选择其他日程变化。",
+      ? tr("等待本人确认", "Ready for your review")
+      : tr("停止生成提案", "Stopped without a proposal"),
+    after.slot
+      ? tr(
+          "确认仅对本次检查有效。",
+          "Confirmation only applies to this revision.",
+        )
+      : tr(
+          "原有会议全部保留。请选择其他日程变化。",
+          "No meetings were changed. Try another scenario.",
+        ),
     after.slot ? "review" : "hold",
   );
   $("approve").hidden = $("caution").hidden = !after.slot;
@@ -213,17 +329,28 @@ async function exportFile() {
   $("later").hidden = $("approve").hidden = $("caution").hidden = true;
   $("restart").hidden = false;
   status(
-    "已生成草稿",
+    tr("已生成草稿", "Draft ready"),
     selection,
-    "已生成 focus.ics 并请求本地下载。暂存已清除，没有写入在线日历。",
+    tr(
+      "已生成 focus.ics 并请求本地下载。暂存已清除，没有写入在线日历。",
+      "Requested a local download of focus.ics and cleared the task. No online calendar was changed.",
+    ),
   );
-  log("完成一次确认", "同一份提案无法再次导出。");
+  log(
+    tr("完成一次确认", "Confirmed once"),
+    tr("同一份提案无法再次导出。", "This proposal cannot be exported again."),
+  );
 }
 async function remove() {
   await discard(store, raw);
   raw = null;
   await initial();
-  note("已清除本次暂存。没有更改个人助理的其他偏好。");
+  note(
+    tr(
+      "已清除本次暂存。没有更改个人助理的其他偏好。",
+      "Cleared this task. Your other preferences are unchanged.",
+    ),
+  );
 }
 for (const id of ["duration", "buffer"]) $(id).onchange = () => locked(initial);
 $("pause").onclick = () =>
@@ -239,7 +366,12 @@ $("change").onchange = () =>
       review = null;
     }
     await restore();
-    note("已选择新的日程情况。请重新检查空档。");
+    note(
+      tr(
+        "已选择新的日程情况。请重新检查空档。",
+        "The scenario changed. Check the schedule again.",
+      ),
+    );
   });
 $("resume").onclick = () => locked(replan);
 $("approve").onclick = () => locked(exportFile);
@@ -256,6 +388,8 @@ await locked(async () => {
     store = ephemeral();
     durable = false;
   }
-  $("badge").textContent = durable ? "本地规则 · 虚构日程" : "本页模拟";
+  $("badge").textContent = durable
+    ? tr("本地规则 · 虚构日程", "Local rules · Sample day")
+    : tr("本页模拟", "This tab only");
   await restore();
 });

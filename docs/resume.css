@@ -191,3 +191,64 @@ footer {
     font-size: 0.8rem;
   }
 }
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+#language {
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+  border-radius: 9px;
+  min-height: 36px;
+}
+#language:hover {
+  color: var(--blue);
+  background: var(--tint);
+}
+:lang(en) #phase,
+:lang(en) #badge {
+  font-size: 0.79rem;
+}
+:lang(en) #start label {
+  font-size: 0.94rem;
+}
+:lang(en) footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 570px) {
+  .nav-tools {
+    gap: 12px;
+  }
+  :lang(en) .brand {
+    font-size: 1.06rem;
+    gap: 6px;
+  }
+  :lang(en) .source {
+    font-size: 0.78rem;
+  }
+  :lang(en) #start .row,
+  :lang(en) #decision .row {
+    flex-wrap: wrap;
+  }
+  :lang(en) #start #badge {
+    white-space: normal;
+  }
+  :lang(en) #start label {
+    font-size: 0.86rem;
+  }
+  :lang(en) #start .link {
+    font-size: 0.87rem;
+  }
+  :lang(en) #legend {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 370px) {
+  :lang(en) nav .source {
+    display: none;
+  }
+}

@@ -70,6 +70,7 @@ test("collision changes the actual run, then one explicit review can produce an 
   await assert.rejects(confirm(ephemeral(), v, agree));
   const f = await confirm(s, v, agree);
   assert.equal(f.name, "focus.ics");
+  assert.match(f.text, /SUMMARY:专注学习 · Study session/);
   assert.match(f.text, /DTSTART:\d{8}T150000/);
   assert.match(f.text, /DTEND:\d{8}T154500/);
   assert.equal(await s.read(), null);

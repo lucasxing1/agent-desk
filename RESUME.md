@@ -49,4 +49,4 @@ npm test
 
 ## English summary
 
-[Try the interruption demo](https://lucasxing1.github.io/agent-desk/resume.html). Save a synthetic focus task, refresh the page, then add a conflicting meeting. The runtime recomputes available slots from the changed calendar. A saved task never carries an approval. The page uses an IndexedDB transaction to detect stale versions across tabs. One explicit review can request a single local calendar file. This is a single-browser demonstration with rules and fictional data.
+[Try the interruption demo](https://lucasxing1.github.io/agent-desk/resume.html?lang=en). Save a synthetic focus task, refresh the page, then add a conflicting meeting. The runtime recomputes available slots from the changed calendar. A saved task never carries an approval. The page uses an IndexedDB transaction to detect stale versions across tabs. One explicit review can request a single local calendar file. This is a single-browser demonstration with rules and fictional data.

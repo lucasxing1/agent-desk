@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f5f7fb" />
-    <title>被打断的个人助理 · Agent Desk</title>
+    <title data-en="An interrupted task · Agent Desk">
+      被打断的个人助理 · Agent Desk
+    </title>
     <meta
       name="description"
       content="保存个人助理的一个演示任务，刷新页面再继续。会议变动后重新检查空档，确认后只下载本地日历草稿。"
@@ -19,17 +21,28 @@
         <a class="brand" href="./#personal"
           ><img alt="" src="mark.svg" />Agent Desk</a
         >
-        <a class="source" href="./#personal"
-          >返回个人助理 <span aria-hidden="true">→</span></a
-        >
+        <div class="nav-tools">
+          <a id="language" lang="en" href="?lang=en" aria-label="English">EN</a>
+          <a class="source" href="./#personal"
+            ><span data-en="Scheduler (ZH)">返回个人助理</span>
+            <span aria-hidden="true">→</span></a
+          >
+        </div>
       </nav>
     </header>
     <main>
       <div class="heading">
         <div>
-          <p id="eyebrow">PERSONAL AGENT　 /　任务恢复</p>
-          <h1>回来时，原来的空档还在吗？</h1>
-          <p id="tagline">
+          <p id="eyebrow" data-en="PERSONAL AGENT　 /　TASK RECOVERY">
+            PERSONAL AGENT　 /　任务恢复
+          </p>
+          <h1 data-en="Is your time slot still free?">
+            回来时，原来的空档还在吗？
+          </h1>
+          <p
+            id="tagline"
+            data-en="Save a study session. When you return, see what happens if a meeting takes its place."
+          >
             先暂存一份学习计划。等你回来，看看临时会议会怎样改变建议。
           </p>
         </div>
@@ -38,76 +51,118 @@
       <div class="space">
         <section id="start">
           <div class="row">
-            <h2>专注学习</h2>
-            <span id="badge" class="mode">虚构日历</span>
+            <h2 data-en="Study session">专注学习</h2>
+            <span id="badge" class="mode" data-en="Sample calendar"
+              >虚构日历</span
+            >
           </div>
           <p id="dateLabel"></p>
           <div id="choices" class="pair">
             <label
-              >计划时长<select id="duration">
-                <option value="20">20 分钟</option>
-                <option value="30">30 分钟</option>
-                <option selected value="45">45 分钟</option>
+              ><span data-en="Duration">计划时长</span
+              ><select id="duration">
+                <option value="20" data-en="20 min">20 分钟</option>
+                <option value="30" data-en="30 min">30 分钟</option>
+                <option selected value="45" data-en="45 min">45 分钟</option>
               </select></label
             >
             <label
-              >会议前后留空<select id="buffer">
-                <option value="0">不留空</option>
-                <option value="5">5 分钟</option>
-                <option value="10">10 分钟</option>
+              ><span data-en="Buffer per side">会议前后留空</span
+              ><select id="buffer">
+                <option value="0" data-en="None">不留空</option>
+                <option value="5" data-en="5 min">5 分钟</option>
+                <option value="10" data-en="10 min">10 分钟</option>
               </select></label
             >
           </div>
           <div id="plot" aria-label="原计划和重新查找的时段"></div>
           <div id="legend">
-            <span>会议</span><span>建议时段</span><span>午休</span
-            ><span>新增占用</span>
+            <span data-en="Meeting">会议</span
+            ><span data-en="Study time">建议时段</span
+            ><span data-en="Lunch">午休</span
+            ><span data-en="New event">新增占用</span>
           </div>
           <div id="first">
-            <button id="pause" class="primary" disabled>暂存这次任务</button>
+            <button
+              id="pause"
+              class="primary"
+              disabled
+              data-en="Save and pause"
+            >
+              暂存这次任务
+            </button>
             <p id="persistence" class="small"></p>
           </div>
           <div id="later" hidden>
-            <label for="change">暂存期间发生了什么？</label>
+            <label for="change" data-en="What changed while you were away?"
+              >暂存期间发生了什么？</label
+            >
             <select id="change">
-              <option value="collision">临时会议占用了原时段</option>
-              <option value="same">日程保持不变</option>
-              <option value="full">新增全天培训</option>
+              <option value="collision" data-en="A meeting took my slot">
+                临时会议占用了原时段
+              </option>
+              <option value="same" data-en="Nothing changed">
+                日程保持不变
+              </option>
+              <option value="full" data-en="Training took the whole day">
+                新增全天培训
+              </option>
             </select>
-            <button id="resume" class="primary">恢复任务并重新检查</button>
+            <button
+              id="resume"
+              class="primary"
+              data-en="Resume and check again"
+            >
+              恢复任务并重新检查
+            </button>
             <div class="row options">
-              <button class="link" id="refresh">重新读取暂存</button
-              ><button class="link" id="discard">清除暂存</button>
+              <button class="link" id="refresh" data-en="Reload saved task">
+                重新读取暂存</button
+              ><button class="link" id="discard" data-en="Clear task">
+                清除暂存
+              </button>
             </div>
             <p class="small" id="expiry"></p>
           </div>
           <div id="restart" hidden>
-            <button id="again" class="primary">再试一次</button>
+            <button id="again" class="primary" data-en="Start over">
+              再试一次
+            </button>
           </div>
           <div id="repair" hidden>
-            <button id="reload" class="primary">重新读取暂存</button
-            ><button class="link" id="clear">清除这份暂存</button>
+            <button id="reload" class="primary" data-en="Reload saved task">
+              重新读取暂存</button
+            ><button class="link" id="clear" data-en="Clear this task">
+              清除这份暂存
+            </button>
           </div>
         </section>
         <div class="right">
           <section id="decision" aria-live="polite">
             <div class="row">
-              <h2>助理的建议</h2>
+              <h2 data-en="Your assistant">助理的建议</h2>
               <span id="phase" class="mode"></span>
             </div>
-            <div id="slot">正在查找空档</div>
+            <div id="slot" data-en="Finding a slot">正在查找空档</div>
             <p id="explain"></p>
             <button class="approve" id="approve" hidden>
-              <img src="assets/download-simple.svg" alt="" />确认并下载 .ics
-              草稿
+              <img src="assets/download-simple.svg" alt="" /><span
+                data-en="Confirm and download .ics"
+                >确认并下载 .ics 草稿</span
+              >
             </button>
-            <p class="small" id="caution" hidden>
+            <p
+              class="small"
+              id="caution"
+              hidden
+              data-en="This downloads a local file and clears the saved task. You decide whether to import it."
+            >
               只生成本地文件，由你决定是否导入日历。确认后清除这份暂存。
             </p>
           </section>
           <section class="trace">
             <div class="row">
-              <h2>发生了什么</h2>
+              <h2 data-en="How it decided">发生了什么</h2>
               <span id="revision"></span>
             </div>
             <ol id="steps"></ol>
@@ -115,26 +170,41 @@
         </div>
       </div>
       <details id="scope">
-        <summary>会记住什么？如何防止误用旧结果？</summary>
-        <p>
+        <summary
+          data-en="What gets saved? Can an old suggestion be used twice?"
+        >
+          会记住什么？如何防止误用旧结果？
+        </summary>
+        <p
+          data-en="Only this fictional calendar is used. When you save, the browser keeps a sample date, duration, buffer, revision, random ID and timestamp. It never saves meeting text, a proposal or permission to approve it."
+        >
           只处理本页虚构日程。点暂存后，浏览器会保存示例日期、时长、间隔、版本、随机编号和时间戳。会议文字、提案和确认权限都不会被存入。页面不读取真实日历。
         </p>
-        <p>
+        <p
+          data-en="The task expires after 20 minutes or at local midnight, whichever comes first. You can clear it at any time. Resuming checks the schedule again. If another tab resumes or confirms first, this tab must reload the task. Clearing only affects this demo."
+        >
           暂存最多 20
           分钟有效，不跨本地午夜。过期记录不能恢复，可点清除删除。恢复时重新计算，不沿用旧建议。如果同一浏览器的另一个标签页先完成恢复或确认，旧页会要求重新核对。清除操作只影响这个演示。
         </p>
         <p>
-          这里用规则执行，演示暂停、重新规划和本机确认。没有真实日历变化通知或后台执行。测试步骤和适用范围见<a
+          <span
+            data-en="This example uses local rules to pause, replan and ask for confirmation. There are no background jobs or live calendar updates."
+            >这里用规则执行，演示暂停、重新规划和本机确认。没有真实日历变化通知或后台执行。</span
+          >
+          <a
             href="https://github.com/lucasxing1/agent-desk/blob/main/RESUME.md"
             target="_blank"
             rel="noreferrer"
+            data-en="Design notes ↗"
             >设计记录 ↗</a
-          >。
+          >
         </p>
       </details>
       <footer>
         <span>Agent Desk · Lucas Xing</span
-        ><a href="study.html#A02-explicit">看工具选择实验 →</a>
+        ><a href="study.html#A02-explicit" data-en="Tool choice study (ZH) →"
+          >看工具选择实验 →</a
+        >
       </footer>
     </main>
     <script type="module" src="resume.mjs"></script>

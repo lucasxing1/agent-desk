@@ -61,7 +61,7 @@ function base({ duration, buffer, day }) {
     ...example("personal", day),
     duration,
     buffer,
-    title: "专注学习",
+    title: "专注学习 · Study session",
     goal: "找 " + duration + " 分钟专注学习，避开午休。",
   };
 }
