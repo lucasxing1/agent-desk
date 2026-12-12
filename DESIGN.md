@@ -28,6 +28,10 @@ The [follow-up protocol](PROTOCOL.md) fixes 24 new goals and measures every orde
 
 Next, collect independently authored examples with consent, measure which edits are required before a draft is useful, and compare a router that takes structured intent to the current three-letter choice. A larger next-token weight does not establish safety.
 
+## Interrupted tasks
+
+[The focus rehearsal](RESUME.md) separates opt-in preferences, one temporary task recipe and a live review. The recipe survives a page reload. The review lives in memory. Rechecking the task repeats the read-only operations with changed inputs. An IndexedDB transaction compares the current revision before handing back a local file. The UI refuses an elapsed event, and another tab cannot reuse a superseded version. No job runs after the page closes.
+
 ## Related projects
 
 [LangGraph](https://github.com/langchain-ai/langgraph) describes human review and stateful execution. [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) documents routing, guardrails and traces. [nanobot](https://github.com/HKUDS/nanobot) illustrates a personal agent with a small core. The example here uses original code, a short in-process state machine and two opt-in preference fields.

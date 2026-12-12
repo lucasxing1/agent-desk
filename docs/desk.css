@@ -750,3 +750,8 @@ footer a img {
 .study-link:hover span {
   text-decoration: underline;
 }
+#resume-demo {
+  margin: 0;
+  border-radius: 0 12px 12px 0;
+  padding: 13px 18px;
+}

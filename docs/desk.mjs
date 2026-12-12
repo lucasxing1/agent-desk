@@ -1,3 +1,4 @@
+import { checkLiveDate } from "./resume-core.mjs";
 import {
   example,
   accounts,
@@ -227,7 +228,9 @@ function result(r, req, isReplay = false) {
     o.cta,
     () => {
       try {
-        const file = approve(r, input(), {
+        const current = input();
+        checkLiveDate(current, new Date(), r.output.event);
+        const file = approve(r, current, {
           confirmed: true,
           draft: edit?.value,
         });
@@ -314,6 +317,19 @@ async function runNow(move = false) {
   $("output").append(el("p", "正在检查当前资料和任务范围。", "summary"));
   let decisions = [],
     r;
+  try {
+    checkLiveDate(req);
+  } catch (error) {
+    $("run").disabled = false;
+    const halted = {
+      status: "clarify",
+      reason: error.message,
+      trace: [{ tool: "policy", status: "hold", detail: error.message }],
+    };
+    result(halted, req);
+    renderTrace(halted);
+    return;
+  }
   const use = canModel && $("model").checked;
   try {
     if (use) {
@@ -487,6 +503,7 @@ function route() {
     views[page];
   document.title = views[page][1] + " · Agent Desk";
   $("live").hidden = replay;
+  $("resume-demo").hidden = page !== "personal";
   $("reset").hidden = replay;
   $("recording").hidden = !replay;
   for (const v of ["work", "personal"])

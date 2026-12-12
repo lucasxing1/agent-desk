@@ -6,7 +6,13 @@
 
 ![The digital coworker pauses on a missing owner. A scheduling agent proposes a slot and waits for review.](examples/flow.svg)
 
-## Three experiments
+## Try interrupting a task
+
+[Save a focus plan and resume it after a meeting appears](https://lucasxing1.github.io/agent-desk/resume.html). The 10:00 slot is no longer available. The assistant checks the current calendar and moves the proposal to 15:00. A second tab can invalidate the first tab’s suggestion. Only the latest revision can request a local download, and only after your review.
+
+[Design and limits](RESUME.md) · [Task state](docs/resume-core.mjs) · [IndexedDB transaction](docs/resume-store.mjs) · [27 schedule combinations and failure tests](tests/resume.test.mjs)
+
+## Three more experiments
 
 1. **Remove a task owner.** Select **缺少负责人**. The source check points to S2 and blocks the draft. A note containing an instruction is treated as untrusted data. Edit the sources, then run again.
 2. **Protect your focus time.** In the scheduler, set the meeting buffer to 10 minutes. The first 45-minute slot moves from 10:00 to 15:10. Optionally save the two preferences on this device. Clear them from the same panel.
@@ -70,7 +76,7 @@ These are small development fixtures. They cannot establish real-world accuracy.
 ## Data and scope
 
 - The web demo uses structured notes and a single day of calendar intervals. Specify the date and title in the form. The examples use simplified Chinese task patterns, one daytime window, a fixed lunch break and floating local calendar times.
-- Only the time-of-day setting and meeting buffer persist if explicitly enabled. Drafts and meeting text stay in the current page by default. The local MLX mode passes the form to the loopback process. Keep real or confidential data out of issue reports.
+- The main scheduler remembers only opted-in time and buffer preferences. The separate interruption demo stores one synthetic task recipe on explicit request. It expires after 20 minutes or at the next local midnight, whichever comes first. You can clear it in the demo. Drafts and meeting text stay in the current page by default. The local MLX mode passes the form to the loopback process. Keep real or confidential data out of issue reports.
 - Guard checks are demonstrations and have limited language coverage. Put identity, authorization, logging and idempotency on a trusted server before connecting any real account.
 
 MIT · Third-party assets retain their own licenses. See [Manrope](docs/assets/manrope-LICENSE.txt) and [Phosphor](docs/assets/phosphor-LICENSE.txt).

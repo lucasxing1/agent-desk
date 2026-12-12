@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>被打断的个人助理 · Agent Desk</title>
+    <meta
+      name="description"
+      content="保存个人助理的一个演示任务，刷新页面再继续。会议变动后重新检查空档，确认后只下载本地日历草稿。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="desk.css" />
+    <link rel="stylesheet" href="resume.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./#personal"
+          ><img alt="" src="mark.svg" />Agent Desk</a
+        >
+        <a class="source" href="./#personal"
+          >返回个人助理 <span aria-hidden="true">→</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <p id="eyebrow">PERSONAL AGENT　 /　任务恢复</p>
+          <h1>回来时，原来的空档还在吗？</h1>
+          <p id="tagline">
+            先暂存一份学习计划。等你回来，看看临时会议会怎样改变建议。
+          </p>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div class="space">
+        <section id="start">
+          <div class="row">
+            <h2>专注学习</h2>
+            <span id="badge" class="mode">虚构日历</span>
+          </div>
+          <p id="dateLabel"></p>
+          <div id="choices" class="pair">
+            <label
+              >计划时长<select id="duration">
+                <option value="20">20 分钟</option>
+                <option value="30">30 分钟</option>
+                <option selected value="45">45 分钟</option>
+              </select></label
+            >
+            <label
+              >会议前后留空<select id="buffer">
+                <option value="0">不留空</option>
+                <option value="5">5 分钟</option>
+                <option value="10">10 分钟</option>
+              </select></label
+            >
+          </div>
+          <div id="plot" aria-label="原计划和重新查找的时段"></div>
+          <div id="legend">
+            <span>会议</span><span>建议时段</span><span>午休</span
+            ><span>新增占用</span>
+          </div>
+          <div id="first">
+            <button id="pause" class="primary" disabled>暂存这次任务</button>
+            <p id="persistence" class="small"></p>
+          </div>
+          <div id="later" hidden>
+            <label for="change">暂存期间发生了什么？</label>
+            <select id="change">
+              <option value="collision">临时会议占用了原时段</option>
+              <option value="same">日程保持不变</option>
+              <option value="full">新增全天培训</option>
+            </select>
+            <button id="resume" class="primary">恢复任务并重新检查</button>
+            <div class="row options">
+              <button class="link" id="refresh">重新读取暂存</button
+              ><button class="link" id="discard">清除暂存</button>
+            </div>
+            <p class="small" id="expiry"></p>
+          </div>
+          <div id="restart" hidden>
+            <button id="again" class="primary">再试一次</button>
+          </div>
+          <div id="repair" hidden>
+            <button id="reload" class="primary">重新读取暂存</button
+            ><button class="link" id="clear">清除这份暂存</button>
+          </div>
+        </section>
+        <div class="right">
+          <section id="decision" aria-live="polite">
+            <div class="row">
+              <h2>助理的建议</h2>
+              <span id="phase" class="mode"></span>
+            </div>
+            <div id="slot">正在查找空档</div>
+            <p id="explain"></p>
+            <button class="approve" id="approve" hidden>
+              <img src="assets/download-simple.svg" alt="" />确认并下载 .ics
+              草稿
+            </button>
+            <p class="small" id="caution" hidden>
+              只生成本地文件，由你决定是否导入日历。确认后清除这份暂存。
+            </p>
+          </section>
+          <section class="trace">
+            <div class="row">
+              <h2>发生了什么</h2>
+              <span id="revision"></span>
+            </div>
+            <ol id="steps"></ol>
+          </section>
+        </div>
+      </div>
+      <details id="scope">
+        <summary>会记住什么？如何防止误用旧结果？</summary>
+        <p>
+          只处理本页虚构日程。点暂存后，浏览器会保存示例日期、时长、间隔、版本、随机编号和时间戳。会议文字、提案和确认权限都不会被存入。页面不读取真实日历。
+        </p>
+        <p>
+          暂存最多 20
+          分钟有效，不跨本地午夜。过期记录不能恢复，可点清除删除。恢复时重新计算，不沿用旧建议。如果同一浏览器的另一个标签页先完成恢复或确认，旧页会要求重新核对。清除操作只影响这个演示。
+        </p>
+        <p>
+          这里用规则执行，演示暂停、重新规划和本机确认。没有真实日历变化通知或后台执行。测试步骤和适用范围见<a
+            href="https://github.com/lucasxing1/agent-desk/blob/main/RESUME.md"
+            target="_blank"
+            rel="noreferrer"
+            >设计记录 ↗</a
+          >。
+        </p>
+      </details>
+      <footer>
+        <span>Agent Desk · Lucas Xing</span
+        ><a href="study.html#A02-explicit">看工具选择实验 →</a>
+      </footer>
+    </main>
+    <script type="module" src="resume.mjs"></script>
+  </body>
+</html>
